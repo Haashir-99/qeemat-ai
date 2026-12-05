@@ -1,0 +1,6 @@
+Feature set,features,MAE (PKR),RMSE (PKR),MAPE (%),Median APE (%),R2 (price),R2 (log price),Within 10% (%),Within 20% (%)
+All features,48,153279.635,463615.868,7.095,4.65,0.977,0.981,78.463,94.478
+Without seller's description signals,42,154679.554,478465.912,7.143,4.75,0.975,0.98,78.119,94.161
+Without equipment,19,153030.873,457216.992,7.237,4.793,0.978,0.98,77.706,94.161
+Car facts only,13,154336.031,465172.851,7.26,4.747,0.977,0.98,77.196,94.079
+"Make, model, age and mileage only",4,198078.97,546719.713,9.248,6.34,0.968,0.97,67.709,90.43

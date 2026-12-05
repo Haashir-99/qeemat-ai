@@ -1,0 +1,4555 @@
+{
+ "features": [
+  "make",
+  "model",
+  "fuel",
+  "transmission",
+  "assembly",
+  "body",
+  "color",
+  "city",
+  "province",
+  "registered_in",
+  "age",
+  "mileage",
+  "engine_cc",
+  "equipment_count",
+  "has_air_conditioning",
+  "has_am_fm_radio",
+  "has_power_steering",
+  "has_power_locks",
+  "has_power_windows",
+  "has_power_mirrors",
+  "has_cd_player",
+  "has_abs",
+  "has_keyless_entry",
+  "has_immobilizer_key",
+  "has_alloy_rims",
+  "has_air_bags",
+  "has_dvd_player",
+  "has_navigation_system",
+  "has_cruise_control",
+  "has_cassette_player",
+  "has_sun_roof",
+  "has_coolbox",
+  "has_front_speakers",
+  "has_usb_and_auxillary_cable",
+  "has_rear_speakers",
+  "has_rear_camera",
+  "has_steering_switches",
+  "has_climate_control",
+  "has_rear_ac_vents",
+  "has_front_camera",
+  "has_heated_seats",
+  "has_rear_seat_entertainment",
+  "says_accident_free",
+  "says_accidented",
+  "says_genuine_paint",
+  "says_paint_work",
+  "says_first_owner",
+  "says_urgent_sale"
+ ],
+ "categories": {
+  "make": [
+   "BMW",
+   "Changan",
+   "DFSK",
+   "Daewoo",
+   "Daihatsu",
+   "FAW",
+   "Haval",
+   "Honda",
+   "Hyundai",
+   "KIA",
+   "Lexus",
+   "MG",
+   "Mercedes Benz",
+   "Mitsubishi",
+   "Nissan",
+   "Prince",
+   "Suzuki",
+   "Toyota",
+   "United"
+  ],
+  "model": [
+   "3 Series",
+   "AD Van",
+   "APV",
+   "Accord",
+   "Acty",
+   "Alsvin",
+   "Alto",
+   "Aqua",
+   "Atrai Wagon",
+   "BR-V",
+   "Baleno",
+   "Belta",
+   "Bolan",
+   "Boon",
+   "Bravo",
+   "C Class",
+   "C-HR",
+   "Camry",
+   "Carrier",
+   "Carry",
+   "Cast",
+   "City",
+   "Civic",
+   "Classic",
+   "Clipper",
+   "Corolla",
+   "Corolla Axio",
+   "Corolla Fielder",
+   "Crown",
+   "Cultus",
+   "Cuore",
+   "Dayz",
+   "Dayz Highway Star",
+   "E Class",
+   "Ek Wagon",
+   "Elantra",
+   "Esse",
+   "Every",
+   "Every Wagon",
+   "Excel",
+   "Fit",
+   "Fortuner",
+   "Freed",
+   "Glory 580",
+   "Grace Hybrid",
+   "Grand Carnival",
+   "HS",
+   "Hiace",
+   "Hijet",
+   "Hilux",
+   "Hustler",
+   "Insight",
+   "Jimny",
+   "Jolion",
+   "Juke",
+   "Karvaan",
+   "Khyber",
+   "LX Series",
+   "Lancer",
+   "Land Cruiser",
+   "Liana",
+   "Life",
+   "Margalla",
+   "Mark X",
+   "Mehran",
+   "Mira",
+   "Moco",
+   "Move",
+   "N One",
+   "N Wgn",
+   "Note",
+   "Other",
+   "Pajero",
+   "Pajero Mini",
+   "Passo",
+   "Pearl",
+   "Picanto",
+   "Platz",
+   "Potohar",
+   "Prado",
+   "Premio",
+   "Prius",
+   "Prius Alpha",
+   "Racer",
+   "Raize",
+   "Ravi",
+   "Rush",
+   "S Class",
+   "Santro",
+   "Sienta",
+   "Sonata",
+   "Sorento",
+   "Sportage",
+   "Sunny",
+   "Surf",
+   "Swift",
+   "Tucson",
+   "V2",
+   "Vezel",
+   "Vitara",
+   "Vitz",
+   "Wagon R",
+   "X-PV",
+   "Yaris",
+   "ZS"
+  ],
+  "fuel": [
+   "CNG",
+   "Diesel",
+   "Hybrid",
+   "Petrol"
+  ],
+  "transmission": [
+   "Automatic",
+   "Manual"
+  ],
+  "assembly": [
+   "Imported",
+   "Local"
+  ],
+  "body": [
+   "Compact SUV",
+   "Compact sedan",
+   "Coupe",
+   "Crossover",
+   "Double Cabin",
+   "Hatchback",
+   "High Roof",
+   "MPV",
+   "Micro Van",
+   "Mini Van",
+   "Pick Up",
+   "SUV",
+   "Sedan",
+   "Single Cabin",
+   "Station Wagon",
+   "Subcompact hatchback",
+   "Unknown",
+   "Van"
+  ],
+  "color": [
+   "Beige",
+   "Black",
+   "Blue",
+   "Gold",
+   "Green",
+   "Grey",
+   "Maroon",
+   "Other",
+   "Red",
+   "Silver",
+   "White"
+  ],
+  "city": [
+   "Abbottabad",
+   "Attock",
+   "Bahawalpur",
+   "Chakwal",
+   "Charsadda",
+   "D.G.Khan",
+   "Faisalabad",
+   "Gujranwala",
+   "Gujrat",
+   "Haripur",
+   "Hyderabad",
+   "Islamabad",
+   "Jhelum",
+   "Karachi",
+   "Lahore",
+   "Mandi bahauddin",
+   "Mansehra",
+   "Mardan",
+   "Mirpur A.K.",
+   "Multan",
+   "Okara",
+   "Other",
+   "Peshawar",
+   "Quetta",
+   "Rahim Yar Khan",
+   "Rawalpindi",
+   "Sahiwal",
+   "Sargodha",
+   "Sheikhupura",
+   "Sialkot",
+   "Swabi",
+   "Wah cantt"
+  ],
+  "province": [
+   "Azad Kashmir",
+   "Balochistan",
+   "Federally Administered Tribal Areas",
+   "Islamabad",
+   "KPK",
+   "Punjab",
+   "Sindh",
+   "Unknown"
+  ],
+  "registered_in": [
+   "Abbottabad",
+   "Adda jahan khan",
+   "Faisalabad",
+   "Gujranwala",
+   "Islamabad",
+   "Karachi",
+   "Lahore",
+   "Multan",
+   "Other",
+   "Peshawar",
+   "Punjab",
+   "Rawalpindi",
+   "Sialkot",
+   "Sindh",
+   "Unregistered"
+  ]
+ },
+ "best_params": {
+  "num_leaves": 31,
+  "learning_rate": 0.03,
+  "min_child_samples": 10
+ },
+ "trees": 2318,
+ "conformal_margin": 0.011546030243184902,
+ "coverage": 0.8,
+ "data_year": 2021,
+ "rows": {
+  "clean": 48410,
+  "train": 33886,
+  "validation": 7262,
+  "test": 7262
+ },
+ "catalog": {
+  "models": {
+   "BMW": {
+    "3 Series": {
+     "listings": 35,
+     "years": [
+      1992,
+      2016
+     ],
+     "engine_cc": [
+      2000,
+      1600,
+      1500,
+      1800,
+      2171
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 2250000.0,
+     "km_per_year": 6140.0,
+     "equipment": [
+      "Power Steering",
+      "Power Windows",
+      "Air Conditioning",
+      "Power Locks",
+      "ABS",
+      "AM/FM Radio",
+      "Alloy Rims",
+      "Power Mirrors",
+      "Air Bags",
+      "CD Player",
+      "Immobilizer Key",
+      "DVD Player",
+      "Keyless Entry",
+      "Cruise Control"
+     ]
+    }
+   },
+   "Changan": {
+    "Alsvin": {
+     "listings": 136,
+     "years": [
+      2021,
+      2021
+     ],
+     "engine_cc": [
+      1500,
+      1300,
+      1400
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 2792500.0,
+     "km_per_year": 120.0,
+     "equipment": [
+      "ABS",
+      "AM/FM Radio",
+      "Air Bags",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "Power Locks",
+      "Power Windows",
+      "Power Steering",
+      "Power Mirrors",
+      "Navigation System",
+      "Cruise Control",
+      "Sun Roof"
+     ]
+    },
+    "Karvaan": {
+     "listings": 164,
+     "years": [
+      2011,
+      2021
+     ],
+     "engine_cc": [
+      1000,
+      1200,
+      1500
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Mini Van",
+     "median_price": 1712500.0,
+     "km_per_year": 1100.0,
+     "equipment": [
+      "AM/FM Radio",
+      "Air Conditioning",
+      "Power Steering",
+      "Immobilizer Key"
+     ]
+    }
+   },
+   "DFSK": {
+    "Glory 580": {
+     "listings": 141,
+     "years": [
+      2019,
+      2021
+     ],
+     "engine_cc": [
+      1500,
+      1800,
+      1111
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Crossover",
+     "median_price": 4925000.0,
+     "km_per_year": 1200.0,
+     "equipment": [
+      "Air Conditioning",
+      "Air Bags",
+      "Alloy Rims",
+      "Cruise Control",
+      "Keyless Entry",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Sun Roof",
+      "ABS",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "Navigation System"
+     ]
+    }
+   },
+   "Daewoo": {
+    "Racer": {
+     "listings": 59,
+     "years": [
+      1992,
+      1997
+     ],
+     "engine_cc": [
+      1500,
+      1300,
+      1600,
+      1000,
+      1800
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 350000.0,
+     "km_per_year": 4285.714285714285,
+     "equipment": [
+      "AM/FM Radio"
+     ]
+    }
+   },
+   "Daihatsu": {
+    "Atrai Wagon": {
+     "listings": 30,
+     "years": [
+      2007,
+      2018
+     ],
+     "engine_cc": [
+      660,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Station Wagon",
+     "median_price": 1390000.0,
+     "km_per_year": 12000.0,
+     "equipment": [
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Air Conditioning",
+      "Power Locks",
+      "Air Bags",
+      "ABS",
+      "Alloy Rims"
+     ]
+    },
+    "Boon": {
+     "listings": 44,
+     "years": [
+      2005,
+      2019
+     ],
+     "engine_cc": [
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 1987500.0,
+     "km_per_year": 11333.333333333334,
+     "equipment": [
+      "Power Mirrors",
+      "Power Windows",
+      "Air Conditioning",
+      "Power Locks",
+      "Power Steering",
+      "ABS",
+      "Air Bags",
+      "Keyless Entry",
+      "AM/FM Radio",
+      "CD Player",
+      "DVD Player",
+      "Immobilizer Key"
+     ]
+    },
+    "Cast": {
+     "listings": 42,
+     "years": [
+      2015,
+      2021
+     ],
+     "engine_cc": [
+      660,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1905000.0,
+     "km_per_year": 11000.0,
+     "equipment": [
+      "Air Bags",
+      "Air Conditioning",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "ABS",
+      "CD Player",
+      "Keyless Entry",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "DVD Player",
+      "Alloy Rims"
+     ]
+    },
+    "Cuore": {
+     "listings": 729,
+     "years": [
+      1993,
+      2013
+     ],
+     "engine_cc": [
+      800,
+      660,
+      1000,
+      5500,
+      947,
+      600
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 690000.0,
+     "km_per_year": 7692.307692307692,
+     "equipment": [
+      "AM/FM Radio",
+      "Air Conditioning"
+     ]
+    },
+    "Esse": {
+     "listings": 33,
+     "years": [
+      2006,
+      2016
+     ],
+     "engine_cc": [
+      660
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1060000.0,
+     "km_per_year": 7500.0,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "Power Windows",
+      "Air Bags",
+      "AM/FM Radio",
+      "Power Locks",
+      "ABS",
+      "CD Player",
+      "Power Mirrors",
+      "Keyless Entry"
+     ]
+    },
+    "Hijet": {
+     "listings": 212,
+     "years": [
+      2003,
+      2019
+     ],
+     "engine_cc": [
+      660,
+      1000,
+      950
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Mini Van",
+     "median_price": 1187500.0,
+     "km_per_year": 12285.714285714286,
+     "equipment": [
+      "Air Conditioning",
+      "Air Bags",
+      "Power Steering",
+      "AM/FM Radio",
+      "Power Windows",
+      "ABS",
+      "Power Locks",
+      "Power Mirrors"
+     ]
+    },
+    "Mira": {
+     "listings": 553,
+     "years": [
+      1998,
+      2021
+     ],
+     "engine_cc": [
+      660,
+      600,
+      1000
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 1515000.0,
+     "km_per_year": 10577.777777777777,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "Air Bags",
+      "Power Locks",
+      "Power Windows",
+      "ABS",
+      "Power Mirrors",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "CD Player",
+      "AM/FM Radio"
+     ]
+    },
+    "Move": {
+     "listings": 186,
+     "years": [
+      2004,
+      2021
+     ],
+     "engine_cc": [
+      660,
+      1000,
+      1660,
+      600
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 1450000.0,
+     "km_per_year": 10777.777777777777,
+     "equipment": [
+      "Air Conditioning",
+      "Air Bags",
+      "Power Steering",
+      "Power Windows",
+      "Power Locks",
+      "ABS",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "Alloy Rims",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "DVD Player",
+      "CD Player"
+     ]
+    }
+   },
+   "FAW": {
+    "Carrier": {
+     "listings": 39,
+     "years": [
+      2006,
+      2020
+     ],
+     "engine_cc": [
+      1000
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Pick Up",
+     "median_price": 700000.0,
+     "km_per_year": 11666.666666666666,
+     "equipment": [
+      "AM/FM Radio"
+     ]
+    },
+    "V2": {
+     "listings": 110,
+     "years": [
+      2014,
+      2021
+     ],
+     "engine_cc": [
+      1300
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1225000.0,
+     "km_per_year": 17562.5,
+     "equipment": [
+      "Air Conditioning",
+      "Alloy Rims",
+      "AM/FM Radio",
+      "Air Bags",
+      "ABS",
+      "Power Mirrors",
+      "Power Windows",
+      "Power Locks",
+      "Power Steering",
+      "CD Player",
+      "Immobilizer Key",
+      "Keyless Entry"
+     ]
+    },
+    "X-PV": {
+     "listings": 118,
+     "years": [
+      2005,
+      2021
+     ],
+     "engine_cc": [
+      1000,
+      800
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Mini Van",
+     "median_price": 850000.0,
+     "km_per_year": 18000.0,
+     "equipment": [
+      "AM/FM Radio",
+      "Air Conditioning"
+     ]
+    }
+   },
+   "Haval": {
+    "Jolion": {
+     "listings": 40,
+     "years": [
+      2021,
+      2021
+     ],
+     "engine_cc": [
+      1500
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Crossover",
+     "median_price": 6457500.0,
+     "km_per_year": 10.0,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Cruise Control",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Sun Roof",
+      "Navigation System",
+      "AM/FM Radio"
+     ]
+    }
+   },
+   "Honda": {
+    "Accord": {
+     "listings": 150,
+     "years": [
+      1992,
+      2020
+     ],
+     "engine_cc": [
+      2400,
+      2000,
+      1900,
+      1800,
+      2200,
+      2500
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 1850000.0,
+     "km_per_year": 7764.705882352941,
+     "equipment": [
+      "Power Steering",
+      "Power Windows",
+      "Power Mirrors",
+      "Alloy Rims",
+      "Air Conditioning",
+      "Power Locks",
+      "AM/FM Radio",
+      "ABS",
+      "Air Bags",
+      "Keyless Entry",
+      "DVD Player",
+      "Immobilizer Key",
+      "CD Player"
+     ]
+    },
+    "Acty": {
+     "listings": 32,
+     "years": [
+      2010,
+      2019
+     ],
+     "engine_cc": [
+      660
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Unknown",
+     "median_price": 982500.0,
+     "km_per_year": 11250.0,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "Air Bags",
+      "ABS",
+      "AM/FM Radio"
+     ]
+    },
+    "BR-V": {
+     "listings": 240,
+     "years": [
+      2017,
+      2021
+     ],
+     "engine_cc": [
+      1500
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "MPV",
+     "median_price": 3050000.0,
+     "km_per_year": 15000.0,
+     "equipment": [
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "ABS",
+      "AM/FM Radio",
+      "Air Bags",
+      "CD Player",
+      "Air Conditioning",
+      "DVD Player",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "Navigation System",
+      "Alloy Rims"
+     ]
+    },
+    "City": {
+     "listings": 3827,
+     "years": [
+      1997,
+      2021
+     ],
+     "engine_cc": [
+      1300,
+      1500,
+      1200,
+      1000,
+      1800,
+      1400
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 2140000.0,
+     "km_per_year": 11875.0,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "AM/FM Radio",
+      "Power Windows",
+      "Power Locks",
+      "Power Mirrors",
+      "ABS",
+      "Keyless Entry",
+      "Immobilizer Key",
+      "CD Player",
+      "DVD Player"
+     ]
+    },
+    "Civic": {
+     "listings": 5016,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      1800,
+      1500,
+      1600,
+      1300,
+      1700,
+      2000
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 1900000.0,
+     "km_per_year": 10833.333333333334,
+     "equipment": [
+      "Air Conditioning",
+      "Power Windows",
+      "AM/FM Radio",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "ABS",
+      "CD Player",
+      "Alloy Rims",
+      "Immobilizer Key",
+      "Air Bags",
+      "Keyless Entry",
+      "Sun Roof"
+     ]
+    },
+    "Fit": {
+     "listings": 149,
+     "years": [
+      2003,
+      2019
+     ],
+     "engine_cc": [
+      1500,
+      1300
+     ],
+     "fuel": [
+      "Hybrid",
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 2475000.0,
+     "km_per_year": 12944.214285714286,
+     "equipment": [
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Air Conditioning",
+      "ABS",
+      "Air Bags",
+      "Power Locks",
+      "AM/FM Radio",
+      "Keyless Entry",
+      "Immobilizer Key",
+      "Alloy Rims",
+      "CD Player",
+      "Cruise Control",
+      "Navigation System",
+      "DVD Player"
+     ]
+    },
+    "Freed": {
+     "listings": 79,
+     "years": [
+      2011,
+      2021
+     ],
+     "engine_cc": [
+      1500,
+      1600
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "MPV",
+     "median_price": 2725000.0,
+     "km_per_year": 12171.428571428572,
+     "equipment": [
+      "ABS",
+      "Air Conditioning",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Air Bags",
+      "Cruise Control",
+      "Keyless Entry",
+      "Immobilizer Key"
+     ]
+    },
+    "Grace Hybrid": {
+     "listings": 40,
+     "years": [
+      2014,
+      2021
+     ],
+     "engine_cc": [
+      1500
+     ],
+     "fuel": [
+      "Hybrid",
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 3150000.0,
+     "km_per_year": 12166.666666666668,
+     "equipment": [
+      "Air Conditioning",
+      "Keyless Entry",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "ABS",
+      "Air Bags",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "Cruise Control",
+      "Alloy Rims",
+      "Navigation System"
+     ]
+    },
+    "Insight": {
+     "listings": 43,
+     "years": [
+      2009,
+      2020
+     ],
+     "engine_cc": [
+      1300,
+      1500,
+      1800
+     ],
+     "fuel": [
+      "Hybrid",
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Unknown",
+     "median_price": 2200000.0,
+     "km_per_year": 11227.272727272728,
+     "equipment": [
+      "ABS",
+      "Air Conditioning",
+      "Power Locks",
+      "Power Steering",
+      "Power Mirrors",
+      "Power Windows",
+      "Air Bags",
+      "Alloy Rims",
+      "Keyless Entry",
+      "AM/FM Radio",
+      "CD Player",
+      "DVD Player",
+      "Immobilizer Key"
+     ]
+    },
+    "Life": {
+     "listings": 35,
+     "years": [
+      1998,
+      2018
+     ],
+     "engine_cc": [
+      660,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1185000.0,
+     "km_per_year": 10138.811965811965,
+     "equipment": [
+      "Air Bags",
+      "AM/FM Radio",
+      "Power Windows",
+      "Air Conditioning",
+      "Power Locks",
+      "Power Steering",
+      "ABS",
+      "CD Player",
+      "Power Mirrors",
+      "Keyless Entry"
+     ]
+    },
+    "N One": {
+     "listings": 52,
+     "years": [
+      2012,
+      2021
+     ],
+     "engine_cc": [
+      660,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 1640000.0,
+     "km_per_year": 9520.833333333332,
+     "equipment": [
+      "AM/FM Radio",
+      "Air Bags",
+      "Air Conditioning",
+      "Power Locks",
+      "Power Steering",
+      "Power Windows",
+      "Keyless Entry",
+      "Power Mirrors",
+      "ABS",
+      "CD Player",
+      "DVD Player",
+      "Immobilizer Key",
+      "Alloy Rims"
+     ]
+    },
+    "N Wgn": {
+     "listings": 97,
+     "years": [
+      2014,
+      2021
+     ],
+     "engine_cc": [
+      660,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1850000.0,
+     "km_per_year": 10071.428571428572,
+     "equipment": [
+      "Air Conditioning",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Keyless Entry",
+      "ABS",
+      "Air Bags",
+      "AM/FM Radio",
+      "DVD Player",
+      "Alloy Rims",
+      "CD Player"
+     ]
+    },
+    "Vezel": {
+     "listings": 811,
+     "years": [
+      2012,
+      2021
+     ],
+     "engine_cc": [
+      1500,
+      1800,
+      1111
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Crossover",
+     "median_price": 3800000.0,
+     "km_per_year": 12000.0,
+     "equipment": [
+      "Power Locks",
+      "Air Conditioning",
+      "Power Steering",
+      "Power Windows",
+      "Power Mirrors",
+      "Air Bags",
+      "Alloy Rims",
+      "ABS",
+      "Keyless Entry",
+      "Cruise Control",
+      "AM/FM Radio",
+      "Navigation System",
+      "Immobilizer Key",
+      "DVD Player",
+      "CD Player"
+     ]
+    }
+   },
+   "Hyundai": {
+    "Elantra": {
+     "listings": 48,
+     "years": [
+      2021,
+      2021
+     ],
+     "engine_cc": [
+      2000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 4100000.0,
+     "km_per_year": 55.5,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Air Conditioning",
+      "Keyless Entry",
+      "Alloy Rims",
+      "Cruise Control",
+      "Navigation System",
+      "Power Locks",
+      "Power Steering",
+      "Power Windows",
+      "Power Mirrors",
+      "Sun Roof",
+      "AM/FM Radio",
+      "Immobilizer Key"
+     ]
+    },
+    "Excel": {
+     "listings": 33,
+     "years": [
+      1992,
+      1994
+     ],
+     "engine_cc": [
+      1500,
+      1300,
+      2000,
+      1600
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Diesel",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 350000.0,
+     "km_per_year": 4285.714285714285,
+     "equipment": [
+      "AM/FM Radio",
+      "Cassette Player",
+      "Air Conditioning"
+     ]
+    },
+    "Santro": {
+     "listings": 461,
+     "years": [
+      2000,
+      2015
+     ],
+     "engine_cc": [
+      1000,
+      1100,
+      1200,
+      2000,
+      1086,
+      1300
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 700000.0,
+     "km_per_year": 7610.859728506787,
+     "equipment": [
+      "Air Conditioning",
+      "Cassette Player",
+      "AM/FM Radio"
+     ]
+    },
+    "Sonata": {
+     "listings": 31,
+     "years": [
+      2008,
+      2021
+     ],
+     "engine_cc": [
+      2500,
+      2000,
+      2400
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Unknown",
+     "median_price": 8050009.0,
+     "km_per_year": 25.0,
+     "equipment": [
+      "ABS",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Air Bags",
+      "Cruise Control",
+      "Power Locks",
+      "AM/FM Radio",
+      "Keyless Entry",
+      "Navigation System",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Immobilizer Key",
+      "Sun Roof"
+     ]
+    },
+    "Tucson": {
+     "listings": 88,
+     "years": [
+      2020,
+      2021
+     ],
+     "engine_cc": [
+      2000,
+      3000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "SUV",
+     "median_price": 6249500.0,
+     "km_per_year": 4000.0,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Alloy Rims",
+      "Air Conditioning",
+      "Cruise Control",
+      "Keyless Entry",
+      "Immobilizer Key",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "Power Locks",
+      "Power Steering",
+      "Power Windows",
+      "Sun Roof",
+      "CoolBox",
+      "Navigation System"
+     ]
+    }
+   },
+   "KIA": {
+    "Classic": {
+     "listings": 55,
+     "years": [
+      2000,
+      2005
+     ],
+     "engine_cc": [
+      1300,
+      2000,
+      1400
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Unknown",
+     "median_price": 410000.0,
+     "km_per_year": 6100.0,
+     "equipment": []
+    },
+    "Grand Carnival": {
+     "listings": 41,
+     "years": [
+      2018,
+      2021
+     ],
+     "engine_cc": [
+      3500,
+      3300,
+      3342,
+      3348
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "MPV",
+     "median_price": 7800000.0,
+     "km_per_year": 11666.666666666666,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Cruise Control",
+      "Navigation System",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "Sun Roof",
+      "CoolBox"
+     ]
+    },
+    "Picanto": {
+     "listings": 53,
+     "years": [
+      2019,
+      2021
+     ],
+     "engine_cc": [
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 2100000.0,
+     "km_per_year": 400.0,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Power Steering",
+      "Power Windows",
+      "Air Conditioning",
+      "Immobilizer Key",
+      "Power Locks",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "Keyless Entry"
+     ]
+    },
+    "Sorento": {
+     "listings": 74,
+     "years": [
+      2021,
+      2021
+     ],
+     "engine_cc": [
+      2400,
+      3500,
+      3342,
+      2500
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Compact SUV",
+     "median_price": 7900000.0,
+     "km_per_year": 23.0,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Power Locks",
+      "Power Windows",
+      "Cruise Control",
+      "Keyless Entry",
+      "Power Mirrors",
+      "Power Steering",
+      "Sun Roof",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "Navigation System"
+     ]
+    },
+    "Sportage": {
+     "listings": 359,
+     "years": [
+      1995,
+      2021
+     ],
+     "engine_cc": [
+      2000,
+      1600,
+      1500,
+      2700,
+      2200
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel",
+      "CNG"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "SUV",
+     "median_price": 5400000.0,
+     "km_per_year": 11500.0,
+     "equipment": [
+      "Alloy Rims",
+      "Power Steering",
+      "Air Conditioning",
+      "Power Windows",
+      "Power Locks",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "ABS",
+      "Air Bags",
+      "Keyless Entry",
+      "Cruise Control",
+      "Navigation System",
+      "Immobilizer Key",
+      "Sun Roof"
+     ]
+    }
+   },
+   "Lexus": {
+    "LX Series": {
+     "listings": 30,
+     "years": [
+      1991,
+      2018
+     ],
+     "engine_cc": [
+      5700,
+      5663,
+      4700,
+      4200,
+      4800
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "SUV",
+     "median_price": 48750000.0,
+     "km_per_year": 6312.5,
+     "equipment": [
+      "ABS",
+      "AM/FM Radio",
+      "Air Bags",
+      "Air Conditioning",
+      "Alloy Rims",
+      "CD Player",
+      "DVD Player",
+      "Immobilizer Key",
+      "Navigation System",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Keyless Entry",
+      "CoolBox",
+      "Cruise Control"
+     ]
+    }
+   },
+   "MG": {
+    "HS": {
+     "listings": 528,
+     "years": [
+      2020,
+      2021
+     ],
+     "engine_cc": [
+      1500,
+      2000,
+      1800,
+      1900
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "SUV",
+     "median_price": 6050000.0,
+     "km_per_year": 59.0,
+     "equipment": [
+      "Air Conditioning",
+      "ABS",
+      "Air Bags",
+      "Alloy Rims",
+      "Cruise Control",
+      "Power Locks",
+      "Keyless Entry",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Sun Roof",
+      "Navigation System",
+      "Immobilizer Key",
+      "AM/FM Radio",
+      "CoolBox"
+     ]
+    },
+    "Other": {
+     "listings": 56,
+     "years": [
+      2020,
+      2021
+     ],
+     "engine_cc": [
+      1500,
+      2000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Unknown",
+     "median_price": 6000000.0,
+     "km_per_year": 79.0,
+     "equipment": [
+      "Air Conditioning",
+      "ABS",
+      "Alloy Rims",
+      "Cruise Control",
+      "Power Steering",
+      "Keyless Entry",
+      "Power Locks",
+      "Power Mirrors",
+      "Navigation System",
+      "Power Windows",
+      "Air Bags",
+      "Sun Roof",
+      "AM/FM Radio",
+      "Immobilizer Key"
+     ]
+    },
+    "ZS": {
+     "listings": 31,
+     "years": [
+      2020,
+      2021
+     ],
+     "engine_cc": [
+      1500,
+      1800
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Compact SUV",
+     "median_price": 4250000.0,
+     "km_per_year": 1500.0,
+     "equipment": [
+      "Air Bags",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Power Locks",
+      "Power Steering",
+      "Power Windows",
+      "ABS",
+      "Immobilizer Key",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "Cruise Control",
+      "Navigation System",
+      "Keyless Entry"
+     ]
+    }
+   },
+   "Mercedes Benz": {
+    "C Class": {
+     "listings": 163,
+     "years": [
+      1994,
+      2020
+     ],
+     "engine_cc": [
+      1800,
+      1600,
+      1500,
+      2000,
+      3000,
+      2100
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 3400000.0,
+     "km_per_year": 7857.142857142857,
+     "equipment": [
+      "ABS",
+      "AM/FM Radio",
+      "Air Conditioning",
+      "Power Windows",
+      "Air Bags",
+      "Power Locks",
+      "Power Steering",
+      "Alloy Rims",
+      "Power Mirrors",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "Cruise Control",
+      "DVD Player",
+      "CD Player"
+     ]
+    },
+    "E Class": {
+     "listings": 127,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      1800,
+      2000,
+      3200,
+      2600,
+      3500,
+      3000
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 4500000.0,
+     "km_per_year": 6942.307692307692,
+     "equipment": [
+      "Alloy Rims",
+      "Power Steering",
+      "AM/FM Radio",
+      "Power Locks",
+      "Power Windows",
+      "ABS",
+      "Air Conditioning",
+      "Power Mirrors",
+      "Air Bags",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "DVD Player",
+      "Navigation System",
+      "Cruise Control",
+      "CD Player"
+     ]
+    },
+    "S Class": {
+     "listings": 32,
+     "years": [
+      1992,
+      2016
+     ],
+     "engine_cc": [
+      3500,
+      3200,
+      5500,
+      3000,
+      5000,
+      2800
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid",
+      "Diesel"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 12250000.0,
+     "km_per_year": 5928.571428571428,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Air Conditioning",
+      "Power Steering",
+      "AM/FM Radio",
+      "Alloy Rims",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Windows",
+      "Cruise Control",
+      "Immobilizer Key",
+      "DVD Player",
+      "Navigation System",
+      "Keyless Entry",
+      "CD Player",
+      "Sun Roof"
+     ]
+    }
+   },
+   "Mitsubishi": {
+    "Ek Wagon": {
+     "listings": 102,
+     "years": [
+      2006,
+      2019
+     ],
+     "engine_cc": [
+      660,
+      600,
+      1800
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1377500.0,
+     "km_per_year": 10000.0,
+     "equipment": [
+      "Air Conditioning",
+      "Power Windows",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Locks",
+      "Air Bags",
+      "ABS",
+      "Keyless Entry",
+      "Immobilizer Key"
+     ]
+    },
+    "Lancer": {
+     "listings": 183,
+     "years": [
+      1990,
+      2013
+     ],
+     "engine_cc": [
+      1300,
+      1600,
+      1500,
+      2000,
+      1200,
+      1800
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Diesel"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 1050000.0,
+     "km_per_year": 8840.33613445378,
+     "equipment": [
+      "Power Steering",
+      "Air Conditioning",
+      "Power Windows",
+      "Power Locks",
+      "AM/FM Radio",
+      "Alloy Rims",
+      "Power Mirrors",
+      "CD Player",
+      "Keyless Entry"
+     ]
+    },
+    "Pajero": {
+     "listings": 125,
+     "years": [
+      1990,
+      2006
+     ],
+     "engine_cc": [
+      2800,
+      3500,
+      2500,
+      2400,
+      3000,
+      3400
+     ],
+     "fuel": [
+      "Diesel",
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "SUV",
+     "median_price": 2000000.0,
+     "km_per_year": 5037.037037037037,
+     "equipment": [
+      "Power Steering",
+      "Power Windows",
+      "Power Locks",
+      "AM/FM Radio",
+      "Power Mirrors",
+      "Alloy Rims",
+      "Air Conditioning",
+      "Sun Roof",
+      "Cassette Player",
+      "Air Bags",
+      "Keyless Entry"
+     ]
+    },
+    "Pajero Mini": {
+     "listings": 58,
+     "years": [
+      1995,
+      2012
+     ],
+     "engine_cc": [
+      660,
+      1100
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Unknown",
+     "median_price": 880000.0,
+     "km_per_year": 5492.285714285714,
+     "equipment": [
+      "Air Conditioning",
+      "Power Windows",
+      "Power Steering",
+      "Power Locks",
+      "Alloy Rims",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "CD Player",
+      "ABS",
+      "Air Bags"
+     ]
+    }
+   },
+   "Nissan": {
+    "AD Van": {
+     "listings": 50,
+     "years": [
+      2006,
+      2013
+     ],
+     "engine_cc": [
+      1300,
+      1500,
+      660,
+      1400,
+      1200
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Station Wagon",
+     "median_price": 1290000.0,
+     "km_per_year": 8928.57142857143,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "Air Bags",
+      "Power Locks",
+      "ABS",
+      "AM/FM Radio",
+      "CD Player"
+     ]
+    },
+    "Clipper": {
+     "listings": 126,
+     "years": [
+      2008,
+      2019
+     ],
+     "engine_cc": [
+      660,
+      800,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Unknown",
+     "median_price": 1332500.0,
+     "km_per_year": 14431.722222222223,
+     "equipment": [
+      "Air Bags",
+      "Air Conditioning",
+      "Power Steering",
+      "Power Locks",
+      "AM/FM Radio",
+      "ABS"
+     ]
+    },
+    "Dayz": {
+     "listings": 116,
+     "years": [
+      2013,
+      2020
+     ],
+     "engine_cc": [
+      660,
+      1000
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 1615000.0,
+     "km_per_year": 10000.0,
+     "equipment": [
+      "Air Conditioning",
+      "ABS",
+      "Air Bags",
+      "Power Mirrors",
+      "Power Windows",
+      "Power Steering",
+      "Power Locks",
+      "Keyless Entry",
+      "AM/FM Radio",
+      "CD Player",
+      "Alloy Rims",
+      "DVD Player",
+      "Immobilizer Key"
+     ]
+    },
+    "Dayz Highway Star": {
+     "listings": 71,
+     "years": [
+      2012,
+      2021
+     ],
+     "engine_cc": [
+      660,
+      600,
+      1000
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Unknown",
+     "median_price": 1650000.0,
+     "km_per_year": 10791.666666666668,
+     "equipment": [
+      "Air Conditioning",
+      "Air Bags",
+      "Keyless Entry",
+      "Alloy Rims",
+      "Power Mirrors",
+      "Power Windows",
+      "Power Locks",
+      "Power Steering",
+      "ABS"
+     ]
+    },
+    "Juke": {
+     "listings": 47,
+     "years": [
+      2010,
+      2017
+     ],
+     "engine_cc": [
+      1500,
+      1600
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "SUV",
+     "median_price": 2375000.0,
+     "km_per_year": 9590.909090909092,
+     "equipment": [
+      "Air Conditioning",
+      "ABS",
+      "Air Bags",
+      "Power Steering",
+      "Power Windows",
+      "Alloy Rims",
+      "CD Player",
+      "DVD Player",
+      "Navigation System",
+      "Power Locks",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "Keyless Entry",
+      "Immobilizer Key",
+      "Cruise Control"
+     ]
+    },
+    "Moco": {
+     "listings": 52,
+     "years": [
+      2002,
+      2018
+     ],
+     "engine_cc": [
+      660
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 1325000.0,
+     "km_per_year": 10860.15873015873,
+     "equipment": [
+      "Air Conditioning",
+      "Power Mirrors",
+      "Power Locks",
+      "Power Steering",
+      "Power Windows",
+      "ABS",
+      "Air Bags",
+      "AM/FM Radio",
+      "Keyless Entry",
+      "CD Player",
+      "Immobilizer Key",
+      "Alloy Rims"
+     ]
+    },
+    "Note": {
+     "listings": 118,
+     "years": [
+      2007,
+      2021
+     ],
+     "engine_cc": [
+      1200,
+      1500,
+      1300,
+      1600,
+      1100
+     ],
+     "fuel": [
+      "Hybrid",
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Mini Van",
+     "median_price": 2975000.0,
+     "km_per_year": 10613.333333333332,
+     "equipment": [
+      "Air Conditioning",
+      "Power Windows",
+      "Power Steering",
+      "ABS",
+      "Air Bags",
+      "Keyless Entry",
+      "Power Locks",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "Navigation System",
+      "CD Player",
+      "Alloy Rims",
+      "DVD Player"
+     ]
+    },
+    "Sunny": {
+     "listings": 167,
+     "years": [
+      1990,
+      2012
+     ],
+     "engine_cc": [
+      1300,
+      1600,
+      1500,
+      1000,
+      1400,
+      2000
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Diesel",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 670000.0,
+     "km_per_year": 6818.181818181818,
+     "equipment": [
+      "Power Steering",
+      "Air Conditioning",
+      "Power Windows",
+      "AM/FM Radio"
+     ]
+    }
+   },
+   "Prince": {
+    "Pearl": {
+     "listings": 86,
+     "years": [
+      2020,
+      2021
+     ],
+     "engine_cc": [
+      800,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1105500.0,
+     "km_per_year": 9000.0,
+     "equipment": [
+      "Air Conditioning",
+      "Power Windows",
+      "Power Mirrors",
+      "Power Steering",
+      "Alloy Rims",
+      "Power Locks",
+      "AM/FM Radio",
+      "Keyless Entry"
+     ]
+    }
+   },
+   "Suzuki": {
+    "APV": {
+     "listings": 61,
+     "years": [
+      2005,
+      2014
+     ],
+     "engine_cc": [
+      1500,
+      1600,
+      1400
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "MPV",
+     "median_price": 1600000.0,
+     "km_per_year": 11714.5625,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "Alloy Rims",
+      "Power Windows",
+      "AM/FM Radio",
+      "CD Player",
+      "ABS",
+      "Power Locks",
+      "Keyless Entry",
+      "Power Mirrors"
+     ]
+    },
+    "Alto": {
+     "listings": 1676,
+     "years": [
+      1993,
+      2021
+     ],
+     "engine_cc": [
+      1000,
+      660,
+      800,
+      600,
+      1300,
+      1100
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 782500.0,
+     "km_per_year": 9057.261904761905,
+     "equipment": [
+      "Air Conditioning",
+      "AM/FM Radio"
+     ]
+    },
+    "Baleno": {
+     "listings": 345,
+     "years": [
+      1998,
+      2007
+     ],
+     "engine_cc": [
+      1300,
+      1600,
+      1000,
+      1800,
+      1500,
+      5050
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Diesel"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 730000.0,
+     "km_per_year": 8333.333333333334,
+     "equipment": [
+      "Air Conditioning",
+      "AM/FM Radio",
+      "Power Steering",
+      "Power Locks",
+      "CD Player",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "Power Windows"
+     ]
+    },
+    "Bolan": {
+     "listings": 1153,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      800,
+      1000,
+      660,
+      700,
+      600,
+      1200
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Van",
+     "median_price": 750000.0,
+     "km_per_year": 8333.333333333334,
+     "equipment": [
+      "AM/FM Radio"
+     ]
+    },
+    "Carry": {
+     "listings": 32,
+     "years": [
+      1991,
+      2019
+     ],
+     "engine_cc": [
+      800,
+      660,
+      1000,
+      600
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Micro Van",
+     "median_price": 787000.0,
+     "km_per_year": 6588.0,
+     "equipment": [
+      "AM/FM Radio"
+     ]
+    },
+    "Cultus": {
+     "listings": 3355,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      1000,
+      1300,
+      800,
+      3000
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 895000.0,
+     "km_per_year": 7800.0,
+     "equipment": [
+      "AM/FM Radio",
+      "Air Conditioning"
+     ]
+    },
+    "Every": {
+     "listings": 415,
+     "years": [
+      2000,
+      2021
+     ],
+     "engine_cc": [
+      660,
+      1000,
+      800,
+      600,
+      700
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Micro Van",
+     "median_price": 1300000.0,
+     "km_per_year": 12500.0,
+     "equipment": [
+      "Air Bags",
+      "Power Steering",
+      "Air Conditioning",
+      "AM/FM Radio",
+      "Power Locks",
+      "ABS",
+      "Immobilizer Key",
+      "Keyless Entry"
+     ]
+    },
+    "Every Wagon": {
+     "listings": 142,
+     "years": [
+      1999,
+      2021
+     ],
+     "engine_cc": [
+      660,
+      5555,
+      1000,
+      1500
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Micro Van",
+     "median_price": 1450000.0,
+     "km_per_year": 10555.555555555555,
+     "equipment": [
+      "Air Conditioning",
+      "Power Locks",
+      "Power Windows",
+      "Power Steering",
+      "Power Mirrors",
+      "ABS",
+      "AM/FM Radio",
+      "CD Player",
+      "Keyless Entry"
+     ]
+    },
+    "Hustler": {
+     "listings": 42,
+     "years": [
+      2014,
+      2020
+     ],
+     "engine_cc": [
+      660
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1700000.0,
+     "km_per_year": 9000.0,
+     "equipment": [
+      "ABS",
+      "Air Conditioning",
+      "Air Bags",
+      "Keyless Entry",
+      "Power Locks",
+      "Power Windows",
+      "Immobilizer Key",
+      "Power Mirrors",
+      "Power Steering",
+      "AM/FM Radio",
+      "Alloy Rims",
+      "DVD Player"
+     ]
+    },
+    "Jimny": {
+     "listings": 77,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      660,
+      1300,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Unknown",
+     "median_price": 1800000.0,
+     "km_per_year": 8916.666666666666,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "AM/FM Radio",
+      "Alloy Rims",
+      "Power Windows",
+      "Power Locks"
+     ]
+    },
+    "Khyber": {
+     "listings": 518,
+     "years": [
+      1990,
+      2000
+     ],
+     "engine_cc": [
+      1000,
+      800,
+      1300,
+      1200
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 370000.0,
+     "km_per_year": 4095.2380952380954,
+     "equipment": [
+      "AM/FM Radio",
+      "Air Conditioning",
+      "Cassette Player"
+     ]
+    },
+    "Liana": {
+     "listings": 295,
+     "years": [
+      2005,
+      2014
+     ],
+     "engine_cc": [
+      1300,
+      1600,
+      1500
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 865000.0,
+     "km_per_year": 9641.02564102564,
+     "equipment": [
+      "Power Steering",
+      "Power Windows",
+      "Air Conditioning",
+      "Power Locks",
+      "AM/FM Radio",
+      "CD Player",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "Power Mirrors",
+      "ABS"
+     ]
+    },
+    "Margalla": {
+     "listings": 250,
+     "years": [
+      1990,
+      1998
+     ],
+     "engine_cc": [
+      1300,
+      1000,
+      1200,
+      1500
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 480000.0,
+     "km_per_year": 3726.851851851852,
+     "equipment": [
+      "Air Conditioning",
+      "AM/FM Radio",
+      "Cassette Player"
+     ]
+    },
+    "Mehran": {
+     "listings": 3979,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      800,
+      1000,
+      660,
+      880,
+      600,
+      1300
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 655000.0,
+     "km_per_year": 8000.0,
+     "equipment": [
+      "AM/FM Radio",
+      "Air Conditioning"
+     ]
+    },
+    "Potohar": {
+     "listings": 48,
+     "years": [
+      1990,
+      2007
+     ],
+     "engine_cc": [
+      1000,
+      2000,
+      800,
+      1100,
+      1300,
+      1800
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "SUV",
+     "median_price": 887500.0,
+     "km_per_year": 3846.153846153846,
+     "equipment": [
+      "AM/FM Radio"
+     ]
+    },
+    "Ravi": {
+     "listings": 308,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      800,
+      1000,
+      660,
+      600,
+      900,
+      6000
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Pick Up",
+     "median_price": 720000.0,
+     "km_per_year": 9200.0,
+     "equipment": []
+    },
+    "Swift": {
+     "listings": 659,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      1300,
+      1000,
+      1200,
+      1600
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1500000.0,
+     "km_per_year": 12585.714285714286,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "Power Locks",
+      "Power Windows",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "CD Player",
+      "Alloy Rims",
+      "ABS",
+      "Power Mirrors",
+      "Keyless Entry"
+     ]
+    },
+    "Vitara": {
+     "listings": 33,
+     "years": [
+      1990,
+      2019
+     ],
+     "engine_cc": [
+      1600,
+      2000,
+      2700,
+      1300,
+      2800,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "SUV",
+     "median_price": 3600000.0,
+     "km_per_year": 14389.70588235294,
+     "equipment": [
+      "Power Windows",
+      "AM/FM Radio",
+      "Air Conditioning",
+      "Power Steering",
+      "Power Locks",
+      "Air Bags",
+      "Alloy Rims",
+      "Power Mirrors",
+      "ABS",
+      "DVD Player",
+      "Immobilizer Key",
+      "Navigation System",
+      "Cruise Control",
+      "Keyless Entry",
+      "Sun Roof"
+     ]
+    },
+    "Wagon R": {
+     "listings": 1008,
+     "years": [
+      1995,
+      2021
+     ],
+     "engine_cc": [
+      1000,
+      660,
+      600,
+      1200
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 1500000.0,
+     "km_per_year": 15000.0,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "Power Windows",
+      "Power Locks",
+      "CD Player",
+      "Keyless Entry",
+      "Alloy Rims"
+     ]
+    }
+   },
+   "Toyota": {
+    "Aqua": {
+     "listings": 671,
+     "years": [
+      2012,
+      2021
+     ],
+     "engine_cc": [
+      1500,
+      1600,
+      1800,
+      1400
+     ],
+     "fuel": [
+      "Hybrid",
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 2700000.0,
+     "km_per_year": 13857.142857142857,
+     "equipment": [
+      "ABS",
+      "Power Mirrors",
+      "Air Conditioning",
+      "Power Steering",
+      "Air Bags",
+      "Power Locks",
+      "Power Windows",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "DVD Player",
+      "CD Player"
+     ]
+    },
+    "Belta": {
+     "listings": 78,
+     "years": [
+      2005,
+      2013
+     ],
+     "engine_cc": [
+      1000,
+      1300
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 1507500.0,
+     "km_per_year": 8045.454545454546,
+     "equipment": [
+      "Power Steering",
+      "Power Windows",
+      "ABS",
+      "Power Mirrors",
+      "Air Bags",
+      "Air Conditioning",
+      "Power Locks",
+      "AM/FM Radio",
+      "CD Player",
+      "Keyless Entry",
+      "Immobilizer Key"
+     ]
+    },
+    "C-HR": {
+     "listings": 160,
+     "years": [
+      2016,
+      2021
+     ],
+     "engine_cc": [
+      1800,
+      1200,
+      1500,
+      2500
+     ],
+     "fuel": [
+      "Hybrid",
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Crossover",
+     "median_price": 5770000.0,
+     "km_per_year": 12250.0,
+     "equipment": [
+      "Air Bags",
+      "ABS",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Cruise Control",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Locks",
+      "Power Windows",
+      "AM/FM Radio",
+      "Keyless Entry",
+      "Navigation System",
+      "Immobilizer Key",
+      "CD Player"
+     ]
+    },
+    "Camry": {
+     "listings": 63,
+     "years": [
+      2003,
+      2019
+     ],
+     "engine_cc": [
+      2400,
+      2500,
+      1200
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 3000000.0,
+     "km_per_year": 9111.111111111111,
+     "equipment": [
+      "ABS",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Power Steering",
+      "Power Windows",
+      "Power Locks",
+      "Power Mirrors",
+      "Air Bags",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "DVD Player",
+      "Cruise Control",
+      "Sun Roof",
+      "CD Player",
+      "Navigation System"
+     ]
+    },
+    "Corolla": {
+     "listings": 9238,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      1300,
+      1600,
+      1800,
+      1500,
+      2000,
+      1200
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel",
+      "CNG",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Manual",
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 2300000.0,
+     "km_per_year": 13333.333333333334,
+     "equipment": [
+      "Air Conditioning",
+      "AM/FM Radio",
+      "Power Steering",
+      "Power Locks",
+      "CD Player",
+      "Power Mirrors",
+      "Power Windows",
+      "Keyless Entry",
+      "ABS",
+      "Immobilizer Key"
+     ]
+    },
+    "Corolla Axio": {
+     "listings": 279,
+     "years": [
+      2002,
+      2019
+     ],
+     "engine_cc": [
+      1500,
+      1800,
+      1300,
+      1600
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 2650000.0,
+     "km_per_year": 10714.285714285714,
+     "equipment": [
+      "Air Bags",
+      "Air Conditioning",
+      "Power Windows",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Locks",
+      "ABS",
+      "AM/FM Radio",
+      "DVD Player",
+      "Navigation System",
+      "Keyless Entry",
+      "CD Player",
+      "Cruise Control",
+      "Alloy Rims",
+      "Immobilizer Key"
+     ]
+    },
+    "Corolla Fielder": {
+     "listings": 202,
+     "years": [
+      2000,
+      2020
+     ],
+     "engine_cc": [
+      1500,
+      1800,
+      2000,
+      1300
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid",
+      "Diesel"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Station Wagon",
+     "median_price": 2995000.0,
+     "km_per_year": 14166.666666666666,
+     "equipment": [
+      "Air Conditioning",
+      "Air Bags",
+      "Power Steering",
+      "ABS",
+      "Power Windows",
+      "Power Locks",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "DVD Player",
+      "CD Player",
+      "Keyless Entry",
+      "Alloy Rims",
+      "Immobilizer Key",
+      "Navigation System"
+     ]
+    },
+    "Crown": {
+     "listings": 63,
+     "years": [
+      1992,
+      2021
+     ],
+     "engine_cc": [
+      2500,
+      3000,
+      2000,
+      3500,
+      4000,
+      1111
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid",
+      "Diesel"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 5000000.0,
+     "km_per_year": 5312.5,
+     "equipment": [
+      "Air Conditioning",
+      "Alloy Rims",
+      "ABS",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "Air Bags",
+      "AM/FM Radio",
+      "Keyless Entry",
+      "Cruise Control",
+      "CD Player",
+      "DVD Player",
+      "Navigation System",
+      "Immobilizer Key"
+     ]
+    },
+    "Fortuner": {
+     "listings": 348,
+     "years": [
+      2005,
+      2021
+     ],
+     "engine_cc": [
+      2700,
+      2800,
+      3000
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "SUV",
+     "median_price": 8600000.0,
+     "km_per_year": 10000.0,
+     "equipment": [
+      "ABS",
+      "Air Conditioning",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "AM/FM Radio",
+      "Alloy Rims",
+      "Immobilizer Key",
+      "Air Bags",
+      "Navigation System",
+      "Keyless Entry",
+      "Cruise Control",
+      "CoolBox",
+      "DVD Player",
+      "CD Player"
+     ]
+    },
+    "Hiace": {
+     "listings": 190,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      2700,
+      2000,
+      2800,
+      2500,
+      3000,
+      2400
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel",
+      "CNG"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "High Roof",
+     "median_price": 2555000.0,
+     "km_per_year": 16000.0,
+     "equipment": [
+      "Power Steering",
+      "Air Conditioning",
+      "AM/FM Radio",
+      "Air Bags",
+      "Power Windows",
+      "ABS",
+      "Power Mirrors"
+     ]
+    },
+    "Hilux": {
+     "listings": 657,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      2800,
+      3000,
+      2500,
+      2400,
+      2700,
+      4000
+     ],
+     "fuel": [
+      "Diesel",
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Double Cabin",
+     "median_price": 5500000.0,
+     "km_per_year": 10600.0,
+     "equipment": [
+      "Power Steering",
+      "AM/FM Radio",
+      "Alloy Rims",
+      "Air Conditioning",
+      "Air Bags",
+      "Power Windows",
+      "ABS",
+      "Power Locks",
+      "Power Mirrors",
+      "Keyless Entry",
+      "Immobilizer Key",
+      "CD Player"
+     ]
+    },
+    "Land Cruiser": {
+     "listings": 519,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      4600,
+      4200,
+      4608,
+      4700,
+      3000,
+      4500
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "SUV",
+     "median_price": 18000000.0,
+     "km_per_year": 7089.6551724137935,
+     "equipment": [
+      "Power Steering",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Power Locks",
+      "Power Windows",
+      "AM/FM Radio",
+      "Power Mirrors",
+      "ABS",
+      "Air Bags",
+      "DVD Player",
+      "Keyless Entry",
+      "Navigation System",
+      "Cruise Control",
+      "Sun Roof",
+      "Immobilizer Key",
+      "CD Player",
+      "CoolBox"
+     ]
+    },
+    "Mark X": {
+     "listings": 63,
+     "years": [
+      2004,
+      2011
+     ],
+     "engine_cc": [
+      2500,
+      3000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 3250000.0,
+     "km_per_year": 6333.333333333333,
+     "equipment": [
+      "Alloy Rims",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "ABS",
+      "AM/FM Radio",
+      "Air Bags",
+      "Air Conditioning",
+      "CD Player",
+      "DVD Player",
+      "Immobilizer Key",
+      "Power Locks",
+      "Keyless Entry"
+     ]
+    },
+    "Passo": {
+     "listings": 603,
+     "years": [
+      2004,
+      2021
+     ],
+     "engine_cc": [
+      1000,
+      1300,
+      660
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 1800000.0,
+     "km_per_year": 10000.0,
+     "equipment": [
+      "Air Conditioning",
+      "Air Bags",
+      "Power Windows",
+      "Power Steering",
+      "Power Mirrors",
+      "Power Locks",
+      "ABS",
+      "AM/FM Radio",
+      "Keyless Entry",
+      "CD Player",
+      "DVD Player",
+      "Immobilizer Key"
+     ]
+    },
+    "Platz": {
+     "listings": 76,
+     "years": [
+      1999,
+      2009
+     ],
+     "engine_cc": [
+      1000,
+      1300
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 1100000.0,
+     "km_per_year": 7222.222222222223,
+     "equipment": [
+      "Air Conditioning",
+      "Air Bags",
+      "Power Steering",
+      "ABS",
+      "AM/FM Radio",
+      "Power Mirrors",
+      "Power Windows",
+      "Power Locks",
+      "CD Player",
+      "Keyless Entry"
+     ]
+    },
+    "Prado": {
+     "listings": 805,
+     "years": [
+      1990,
+      2021
+     ],
+     "engine_cc": [
+      2700,
+      3000,
+      3400,
+      4000,
+      2800,
+      2400
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "SUV",
+     "median_price": 10500000.0,
+     "km_per_year": 7500.0,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "Power Windows",
+      "Power Locks",
+      "Alloy Rims",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "CD Player",
+      "ABS",
+      "Air Bags",
+      "Keyless Entry",
+      "DVD Player",
+      "Immobilizer Key",
+      "Navigation System",
+      "Cruise Control"
+     ]
+    },
+    "Premio": {
+     "listings": 270,
+     "years": [
+      1997,
+      2021
+     ],
+     "engine_cc": [
+      1800,
+      1500,
+      2000,
+      1600
+     ],
+     "fuel": [
+      "Petrol",
+      "CNG"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 2977500.0,
+     "km_per_year": 7866.666666666667,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Air Conditioning",
+      "Power Steering",
+      "Power Windows",
+      "Power Locks",
+      "Power Mirrors",
+      "AM/FM Radio",
+      "DVD Player",
+      "Immobilizer Key",
+      "Keyless Entry",
+      "Navigation System",
+      "Alloy Rims"
+     ]
+    },
+    "Prius": {
+     "listings": 631,
+     "years": [
+      2003,
+      2021
+     ],
+     "engine_cc": [
+      1800,
+      1500,
+      1300
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Sedan",
+     "median_price": 2750000.0,
+     "km_per_year": 13428.57142857143,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Power Windows",
+      "Air Conditioning",
+      "Power Steering",
+      "Power Mirrors",
+      "Power Locks",
+      "Alloy Rims",
+      "Keyless Entry",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "Navigation System",
+      "DVD Player",
+      "CD Player",
+      "Cruise Control"
+     ]
+    },
+    "Prius Alpha": {
+     "listings": 46,
+     "years": [
+      2011,
+      2018
+     ],
+     "engine_cc": [
+      1800,
+      2000
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "MPV",
+     "median_price": 3200000.0,
+     "km_per_year": 15285.714285714286,
+     "equipment": [
+      "Air Conditioning",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Power Windows",
+      "ABS",
+      "Keyless Entry",
+      "Air Bags",
+      "AM/FM Radio",
+      "DVD Player",
+      "Immobilizer Key",
+      "CD Player",
+      "Alloy Rims",
+      "Cruise Control",
+      "Cassette Player"
+     ]
+    },
+    "Raize": {
+     "listings": 38,
+     "years": [
+      2019,
+      2021
+     ],
+     "engine_cc": [
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "SUV",
+     "median_price": 4650000.0,
+     "km_per_year": 5250.0,
+     "equipment": [
+      "Power Windows",
+      "Keyless Entry",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Steering",
+      "Air Conditioning",
+      "ABS",
+      "Air Bags",
+      "Alloy Rims",
+      "Navigation System"
+     ]
+    },
+    "Rush": {
+     "listings": 32,
+     "years": [
+      2006,
+      2021
+     ],
+     "engine_cc": [
+      1500
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "SUV",
+     "median_price": 2775000.0,
+     "km_per_year": 12540.40404040404,
+     "equipment": [
+      "ABS",
+      "Air Bags",
+      "Air Conditioning",
+      "Alloy Rims",
+      "Power Steering",
+      "AM/FM Radio",
+      "Power Locks",
+      "Power Mirrors",
+      "Power Windows",
+      "CD Player",
+      "Keyless Entry"
+     ]
+    },
+    "Sienta": {
+     "listings": 32,
+     "years": [
+      2007,
+      2021
+     ],
+     "engine_cc": [
+      1500
+     ],
+     "fuel": [
+      "Hybrid",
+      "Petrol"
+     ],
+     "transmission": [
+      "Automatic"
+     ],
+     "assembly": [
+      "Imported"
+     ],
+     "body": "Van",
+     "median_price": 3425000.0,
+     "km_per_year": 14895.0,
+     "equipment": [
+      "Air Bags",
+      "ABS",
+      "Air Conditioning",
+      "Power Locks",
+      "Power Mirrors",
+      "Keyless Entry",
+      "Power Windows",
+      "Power Steering",
+      "AM/FM Radio"
+     ]
+    },
+    "Surf": {
+     "listings": 199,
+     "years": [
+      1990,
+      2009
+     ],
+     "engine_cc": [
+      2700,
+      3000,
+      3400,
+      2400,
+      2500,
+      3378
+     ],
+     "fuel": [
+      "Petrol",
+      "Diesel"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "SUV",
+     "median_price": 3000000.0,
+     "km_per_year": 6521.739130434783,
+     "equipment": [
+      "Air Conditioning",
+      "Power Steering",
+      "Power Windows",
+      "Power Locks",
+      "Power Mirrors",
+      "Alloy Rims",
+      "AM/FM Radio",
+      "Air Bags",
+      "ABS",
+      "Keyless Entry",
+      "Cassette Player",
+      "Sun Roof"
+     ]
+    },
+    "Vitz": {
+     "listings": 1685,
+     "years": [
+      1999,
+      2021
+     ],
+     "engine_cc": [
+      1000,
+      1300,
+      1500,
+      1800,
+      4000,
+      1700
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid",
+      "CNG"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Imported",
+      "Local"
+     ],
+     "body": "Hatchback",
+     "median_price": 1880000.0,
+     "km_per_year": 10500.0,
+     "equipment": [
+      "Air Conditioning",
+      "Air Bags",
+      "Power Steering",
+      "Power Windows",
+      "Power Mirrors",
+      "ABS",
+      "Power Locks",
+      "AM/FM Radio",
+      "CD Player",
+      "Keyless Entry",
+      "DVD Player",
+      "Navigation System",
+      "Immobilizer Key"
+     ]
+    },
+    "Yaris": {
+     "listings": 259,
+     "years": [
+      2006,
+      2021
+     ],
+     "engine_cc": [
+      1300,
+      1500,
+      1000
+     ],
+     "fuel": [
+      "Petrol",
+      "Hybrid"
+     ],
+     "transmission": [
+      "Automatic",
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Sedan",
+     "median_price": 2900000.0,
+     "km_per_year": 9000.0,
+     "equipment": [
+      "Air Bags",
+      "Air Conditioning",
+      "ABS",
+      "Power Windows",
+      "Power Steering",
+      "Power Locks",
+      "AM/FM Radio",
+      "Immobilizer Key",
+      "CD Player",
+      "Alloy Rims",
+      "Keyless Entry",
+      "Power Mirrors"
+     ]
+    }
+   },
+   "United": {
+    "Bravo": {
+     "listings": 54,
+     "years": [
+      2009,
+      2021
+     ],
+     "engine_cc": [
+      800,
+      1000
+     ],
+     "fuel": [
+      "Petrol"
+     ],
+     "transmission": [
+      "Manual"
+     ],
+     "assembly": [
+      "Local",
+      "Imported"
+     ],
+     "body": "Hatchback",
+     "median_price": 860000.0,
+     "km_per_year": 10250.0,
+     "equipment": [
+      "Alloy Rims",
+      "Power Locks",
+      "Power Steering",
+      "Power Windows",
+      "Air Conditioning",
+      "AM/FM Radio",
+      "Keyless Entry",
+      "DVD Player"
+     ]
+    }
+   }
+  },
+  "cities": [
+   "Abbottabad",
+   "Attock",
+   "Bahawalpur",
+   "Chakwal",
+   "Charsadda",
+   "D.G.Khan",
+   "Faisalabad",
+   "Gujranwala",
+   "Gujrat",
+   "Haripur",
+   "Hyderabad",
+   "Islamabad",
+   "Jhelum",
+   "Karachi",
+   "Lahore",
+   "Mandi bahauddin",
+   "Mansehra",
+   "Mardan",
+   "Mirpur A.K.",
+   "Multan",
+   "Okara",
+   "Other",
+   "Peshawar",
+   "Quetta",
+   "Rahim Yar Khan",
+   "Rawalpindi",
+   "Sahiwal",
+   "Sargodha",
+   "Sheikhupura",
+   "Sialkot",
+   "Swabi",
+   "Wah cantt"
+  ],
+  "province_of_city": {
+   "Abbottabad": "KPK",
+   "Attock": "Punjab",
+   "Bahawalpur": "Punjab",
+   "Chakwal": "Punjab",
+   "Charsadda": "KPK",
+   "D.G.Khan": "Punjab",
+   "Faisalabad": "Punjab",
+   "Gujranwala": "Punjab",
+   "Gujrat": "Punjab",
+   "Haripur": "KPK",
+   "Hyderabad": "Sindh",
+   "Islamabad": "Islamabad",
+   "Jhelum": "Punjab",
+   "Karachi": "Sindh",
+   "Lahore": "Punjab",
+   "Mandi bahauddin": "Punjab",
+   "Mansehra": "KPK",
+   "Mardan": "KPK",
+   "Mirpur A.K.": "Azad Kashmir",
+   "Multan": "Punjab",
+   "Okara": "Punjab",
+   "Other": "Punjab",
+   "Peshawar": "KPK",
+   "Quetta": "Balochistan",
+   "Rahim Yar Khan": "Punjab",
+   "Rawalpindi": "Punjab",
+   "Sahiwal": "Punjab",
+   "Sargodha": "Punjab",
+   "Sheikhupura": "Punjab",
+   "Sialkot": "Punjab",
+   "Swabi": "KPK",
+   "Wah cantt": "Punjab"
+  },
+  "registered_in": [
+   "Abbottabad",
+   "Adda jahan khan",
+   "Faisalabad",
+   "Gujranwala",
+   "Islamabad",
+   "Karachi",
+   "Lahore",
+   "Multan",
+   "Other",
+   "Peshawar",
+   "Punjab",
+   "Rawalpindi",
+   "Sialkot",
+   "Sindh",
+   "Unregistered"
+  ],
+  "colors": [
+   "White",
+   "Silver",
+   "Black",
+   "Grey",
+   "Other",
+   "Blue",
+   "Green",
+   "Gold",
+   "Maroon",
+   "Red",
+   "Beige"
+  ]
+ }
+}

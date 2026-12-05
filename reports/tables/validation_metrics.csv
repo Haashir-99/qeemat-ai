@@ -1,0 +1,5 @@
+,MAE (PKR),RMSE (PKR),MAPE (%),Median APE (%),R2 (price),R2 (log price),Within 10% (%),Within 20% (%)
+Baseline: median of same model + year,201700.369,629614.003,9.506,6.217,0.957,0.965,68.067,90.058
+Linear regression (Ridge),255252.386,866725.335,9.705,6.612,0.919,0.967,66.758,88.832
+Random forest,171648.63,560175.323,7.88,4.921,0.966,0.974,76.37,92.564
+LightGBM (gradient boosting),153279.635,463615.868,7.095,4.65,0.977,0.981,78.463,94.478

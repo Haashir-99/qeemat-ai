@@ -1,0 +1,174 @@
+{
+ "cleaning_log": [
+  [
+   "Raw listings",
+   55675
+  ],
+  [
+   "Remove repeated ads (same ad reference)",
+   53241
+  ],
+  [
+   "Remove the same car posted twice",
+   52651
+  ],
+  [
+   "Keep complete price, year and engine size",
+   52640
+  ],
+  [
+   "Keep cars from 1990 onwards",
+   50845
+  ],
+  [
+   "Keep prices between 150,000 and 60,000,000 PKR",
+   50838
+  ],
+  [
+   "Remove electric and LPG cars (only 28 ads)",
+   50826
+  ],
+  [
+   "Keep realistic engine sizes (600 to 6,000 cc)",
+   50796
+  ],
+  [
+   "Keep car models with at least 30 ads",
+   48410
+  ]
+ ],
+ "test_metrics": {
+  "Baseline: overall median": {
+   "MAE (PKR)": 1392028.1714403746,
+   "RMSE (PKR)": 3174536.8500837833,
+   "MAPE (%)": 73.04659574916886,
+   "Median APE (%)": 46.875000000000064,
+   "R2 (price)": -0.04811200020436801,
+   "R2 (log price)": -0.00012330857130105066,
+   "Within 10% (%)": 9.639217846323326,
+   "Within 20% (%)": 19.030570090884055
+  },
+  "Baseline: median of same model + year": {
+   "MAE (PKR)": 220667.77485161877,
+   "RMSE (PKR)": 827744.2952760009,
+   "MAPE (%)": 9.805755809542346,
+   "Median APE (%)": 6.250196912826969,
+   "R2 (price)": 0.9287410628248263,
+   "R2 (log price)": 0.9631762320810847,
+   "Within 10% (%)": 67.10272652161939,
+   "Within 20% (%)": 89.09391352244562
+  },
+  "Linear regression (Ridge)": {
+   "MAE (PKR)": 261770.80877096113,
+   "RMSE (PKR)": 855384.2163962987,
+   "MAPE (%)": 9.766796943542909,
+   "Median APE (%)": 6.712859710549076,
+   "R2 (price)": 0.9239026711290947,
+   "R2 (log price)": 0.9665641339596712,
+   "Within 10% (%)": 65.79454695676122,
+   "Within 20% (%)": 88.95621041035527
+  },
+  "Random forest": {
+   "MAE (PKR)": 173113.9101837943,
+   "RMSE (PKR)": 490715.32630345563,
+   "MAPE (%)": 7.752427131686816,
+   "Median APE (%)": 4.964443322017737,
+   "R2 (price)": 0.9749558559806517,
+   "R2 (log price)": 0.9769580196019677,
+   "Within 10% (%)": 75.25475075736712,
+   "Within 20% (%)": 92.82566786009365
+  },
+  "LightGBM (gradient boosting)": {
+   "MAE (PKR)": 158448.0947301622,
+   "RMSE (PKR)": 464754.4020507741,
+   "MAPE (%)": 7.0916869063408035,
+   "Median APE (%)": 4.768811241770366,
+   "R2 (price)": 0.9775356440504341,
+   "R2 (log price)": 0.9816125231473263,
+   "Within 10% (%)": 77.65078490773891,
+   "Within 20% (%)": 94.27155053704213
+  }
+ },
+ "validation_metrics": {
+  "Baseline: median of same model + year": {
+   "MAE (PKR)": 201700.3689624841,
+   "RMSE (PKR)": 629614.0029006859,
+   "MAPE (%)": 9.506498499961374,
+   "Median APE (%)": 6.217392479658375,
+   "R2 (price)": 0.9573759123182058,
+   "R2 (log price)": 0.9648774392281058,
+   "Within 10% (%)": 68.06664830625172,
+   "Within 20% (%)": 90.05783530707794
+  },
+  "Linear regression (Ridge)": {
+   "MAE (PKR)": 255252.38604221697,
+   "RMSE (PKR)": 866725.3347797245,
+   "MAPE (%)": 9.704524079261615,
+   "Median APE (%)": 6.612182534436396,
+   "R2 (price)": 0.9192264217283688,
+   "R2 (log price)": 0.9665348975720751,
+   "Within 10% (%)": 66.75846874139356,
+   "Within 20% (%)": 88.83227760947398
+  },
+  "Random forest": {
+   "MAE (PKR)": 171648.63007108172,
+   "RMSE (PKR)": 560175.322757036,
+   "MAPE (%)": 7.87983367567668,
+   "Median APE (%)": 4.921232229744167,
+   "R2 (price)": 0.9662592846553016,
+   "R2 (log price)": 0.9743890133442,
+   "Within 10% (%)": 76.37014596529882,
+   "Within 20% (%)": 92.564031947122
+  },
+  "LightGBM (gradient boosting)": {
+   "MAE (PKR)": 153279.63536016943,
+   "RMSE (PKR)": 463615.86769000505,
+   "MAPE (%)": 7.095162783514936,
+   "Median APE (%)": 4.6499311052369015,
+   "R2 (price)": 0.9768887772612544,
+   "R2 (log price)": 0.9806041282652844,
+   "Within 10% (%)": 78.46323326907189,
+   "Within 20% (%)": 94.47810520517763
+  }
+ },
+ "best_ridge_alpha": 0.01,
+ "best_lgb_params": {
+  "num_leaves": 31,
+  "learning_rate": 0.03,
+  "min_child_samples": 10
+ },
+ "lgb_trees": 2318,
+ "interval": {
+  "target coverage (%)": 80.0,
+  "raw quantile coverage on test (%)": 73.16166345359404,
+  "calibrated coverage on test (%)": 79.37207380886808,
+  "conformal margin (log units)": 0.011546030243184902,
+  "median range width (% of price)": 18.19096791756876
+ },
+ "cv_mean": {
+  "MAE (PKR)": 165191.92349125879,
+  "RMSE (PKR)": 543716.0724468648,
+  "MAPE (%)": 7.132087578188259,
+  "Median APE (%)": 4.674337574666235,
+  "R2 (price)": 0.9731353912805296,
+  "R2 (log price)": 0.9812577265118918,
+  "Within 10% (%)": 77.84097729822825,
+  "Within 20% (%)": 94.21601168377785
+ },
+ "cv_std": {
+  "MAE (PKR)": 5660.342827719547,
+  "RMSE (PKR)": 87937.756865159,
+  "MAPE (%)": 0.08962269593402634,
+  "Median APE (%)": 0.033948906403438416,
+  "R2 (price)": 0.00610283572140831,
+  "R2 (log price)": 0.0006600176580561931,
+  "Within 10% (%)": 0.3973621334017768,
+  "Within 20% (%)": 0.26744815184737075
+ },
+ "deal_share_test (%)": {
+  "Fair price": 79.4,
+  "Great deal": 10.6,
+  "Overpriced": 10.0
+ },
+ "runtime_seconds": 751
+}
