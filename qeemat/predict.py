@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from . import config
-from .features import build_features, EQUIPMENT_COLS, TEXT_COLS, TEXT_SIGNALS
+from .features import build_features
 from .models import to_lgb
 
 
@@ -31,8 +31,7 @@ def lakh(pkr):
 FRIENDLY = {
     "make": "Make", "model": "Model", "age": "Age of the car", "mileage": "Mileage", "engine_cc": "Engine size",
     "fuel": "Fuel", "transmission": "Gearbox", "assembly": "Local / imported", "body": "Body type",
-    "color": "Colour", "city": "City", "province": "Province", "registered_in": "Registration",
-    "equipment": "Equipment (ABS, air bags, ...)", "description": "Seller's description",
+    "color": "Colour", "city": "City", "registered_in": "Registration",
 }
 
 
@@ -107,14 +106,13 @@ class Predictor:
                 "transmission": car.get("transmission") or info["transmission"][0],
                 "assembly": car.get("assembly") or info["assembly"][0],
                 "body": car.get("body") or info["body"],
+                # not given -> the most common value; given but rare -> "Other" (as in training)
                 "color": car.get("color") if car.get("color") in self.catalog["colors"] else
                          ("Other" if car.get("color") else "White"),
                 "city": city if city in self.catalog["cities"] else "Other",
-                "province": self.catalog["province_of_city"].get(city, car.get("province", "Punjab")),
                 "registered_in": car.get("registered_in") if car.get("registered_in") in self.catalog["registered_in"]
-                                 else ("Other" if car.get("registered_in") else "Unregistered"),
-                "features": list(car.get("equipment", info["equipment"])),
-                "description": car.get("description", ""),
+                                 else ("Other" if car.get("registered_in")
+                                       else self.catalog["registration_of_city"].get(city, "Other")),
             })
         df = pd.DataFrame(rows)
         X, _ = to_lgb(build_features(df), self.meta["categories"])
@@ -138,8 +136,7 @@ class Predictor:
         X = self._frame([car])
         p = self.predict_many([car]).iloc[0]
         return {"price": float(p.price), "low": float(p.low), "high": float(p.high),
-                "explanation": self.explain(X), "warnings": warnings,
-                "signals": {k: int(v) for k, v in X[TEXT_COLS].iloc[0].items()}}
+                "explanation": self.explain(X), "warnings": warnings}
 
     def explain(self, X):
         """SHAP values from LightGBM, grouped into readable factors.
@@ -149,13 +146,8 @@ class Predictor:
         """
         contrib = self.point.predict(X, pred_contrib=True)[0]
         base, parts = contrib[-1], pd.Series(contrib[:-1], index=X.columns)
-        grouped = {
-            "equipment": parts[EQUIPMENT_COLS + ["equipment_count"]].sum(),
-            "description": parts[TEXT_COLS].sum(),
-            **{c: parts[c] for c in parts.index if c not in EQUIPMENT_COLS + TEXT_COLS + ["equipment_count"]},
-        }
-        rows = [{"factor": FRIENDLY.get(k, k), "log_effect": float(v), "effect_pct": float(100 * (np.exp(v) - 1))}
-                for k, v in grouped.items()]
+        rows = [{"factor": FRIENDLY.get(k, k), "feature": k, "log_effect": float(v),
+                 "effect_pct": float(100 * (np.exp(v) - 1))} for k, v in parts.items()]
         table = pd.DataFrame(rows).sort_values("log_effect", key=np.abs, ascending=False)
         return {"base_price": float(np.exp(base)), "factors": table.to_dict("records")}
 
@@ -181,10 +173,3 @@ class Predictor:
         out = self.predict_many(cars)
         out.insert(0, "year", years)
         return out
-
-    @staticmethod
-    def signals_in(text):
-        """Which description keyword rules fire for this text (for showing in the app)."""
-        import re
-        low = (text or "").lower()
-        return {name: bool(re.search(rx, low)) for name, rx in TEXT_SIGNALS.items()}

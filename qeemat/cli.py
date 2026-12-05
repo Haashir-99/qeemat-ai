@@ -10,24 +10,23 @@ from .predict import Predictor, InputError, lakh
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Qeemat AI: estimate a used car's price in Pakistan (2021 market).")
+    ap = argparse.ArgumentParser(description="Qeemat AI: estimate a used car's price in Pakistan (2023 market).")
     ap.add_argument("--make", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--year", type=int, required=True)
     ap.add_argument("--mileage", type=float, help="km on the odometer")
     ap.add_argument("--cc", type=float, help="engine size in cc")
-    ap.add_argument("--fuel", choices=["Petrol", "Diesel", "Hybrid", "CNG"])
+    ap.add_argument("--fuel", choices=["Petrol", "Diesel", "Hybrid"])
     ap.add_argument("--transmission", choices=["Manual", "Automatic"])
     ap.add_argument("--assembly", choices=["Local", "Imported"])
     ap.add_argument("--city", default="Lahore")
-    ap.add_argument("--description", default="", help="the seller's ad text (optional)")
     ap.add_argument("--asking", type=float, help="asking price in PKR, to rate the deal")
     a = ap.parse_args(argv)
 
     p = Predictor()
     make, model = p.resolve(a.make, a.model)
     car = {"make": make, "model": model, "year": a.year, "mileage": a.mileage, "fuel": a.fuel,
-           "transmission": a.transmission, "assembly": a.assembly, "city": a.city, "description": a.description,
+           "transmission": a.transmission, "assembly": a.assembly, "city": a.city,
            "engine_cc": a.cc}
     try:
         if car["engine_cc"] is None:     # not given: use the most common engine size for this model

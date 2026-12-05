@@ -13,17 +13,17 @@ md("""
 
 **Group members:** Arifa Hassan (70145488) · Fakhra Hassan (70145629) · Haashir Azhar (70145442)
 
-**Dataset:** *Pakistan's Largest PakWheels Automobiles Listings* (Kaggle, `asimzahid/pakistans-largest-pakwheels-automobiles-listings`), 55,675 used-car ads from pakwheels.com, 2021.
+**Data:** three PakWheels snapshots from Kaggle. **2023** (*Pakistan Used Car Prices 2023*, `talhabarkaatahmad/pakistan-used-car-prices-2023`, 77,878 ads) trains and tests the model. **2021** (`asimzahid/pakistans-largest-pakwheels-automobiles-listings`, 55,675 ads) and **2025** (`asarli/pakwheels-cars-data-mldl-ready-python-scraped`, 5,772 ads) are used for the market timeline and to measure how fast a price model goes out of date.
 
 This notebook runs the whole project step by step. The same code lives in the `qeemat/` package, which the app and the tests use.
 """)
 md("""
 ## Problem definition
-**Task:** given a used car's details (make, model, year, mileage, engine, city, equipment and the seller's ad text), predict its **asking price** in PKR, give a **fair price range**, and **explain** the estimate.
+**Task:** given a used car's details (make, model, year, mileage, engine, fuel, gearbox, local/imported, body, colour, city, registration), predict its **asking price** in PKR, give a **fair price range**, and **explain** the estimate.
 
 **Why it matters:** used-car buyers and sellers in Pakistan have no neutral price guide. Prices depend on many things at once (age, mileage, local vs imported, city), so people guess, and dealers profit from that.
 
-**Scope:** 105 car models that have at least 30 ads (95% of the market), model years 1990 to 2021, 2021 asking prices.
+**Scope:** 125 car models that have at least 30 ads (97% of the market), model years 1990 to 2022, 2023 asking prices.
 
 **Success measure:** the model must clearly beat a common-sense baseline (the median price of the same model and year), and the price range must contain the real price as often as it promises (80%).
 """)
@@ -46,13 +46,10 @@ pd.set_option("display.max_columns", 50)
 
 md("## Step 1: Load the data\nThe file is downloaded from Kaggle the first time (public dataset, no login needed).")
 code("""
-from qeemat.data import load_raw, download_raw, clean
-if not config.RAW_JSON.exists():
-    download_raw()
-raw = load_raw()
+from qeemat.data import tidy_2023, clean
+raw = tidy_2023()          # reads the 2023 file into our common column names (downloads it the first time)
 print(raw.shape)
-raw[["manufacturer", "model", "modelDate", "price", "mileageFromOdometer", "vehicleEngine.engineDisplacement",
-     "fuelType", "vehicleTransmission", "sellerLocation", "extraFeatures.Assembly"]].head()
+raw.head()
 """)
 md("""
 ## Step 2: Cleaning
@@ -60,23 +57,23 @@ Problems found while exploring the raw file, and what we did about each:
 
 | Problem | Example | Fix |
 |---|---|---|
-| The same ad appears more than once | same `AdRef#` 2-4 times | keep one copy |
 | The same car posted twice under different ad numbers | identical make, model, year, mileage, price, city | keep one copy |
-| Mileage written as text | `"42,000 km"` | convert to a number |
-| Fake mileage | `1 km` on a 2008 car (947 ads say 1 km) | treat as **unknown** (not deleted) |
-| Very old cars | 1942-1989, very few ads, collector prices | keep 1990 onwards |
-| Price typos / scrap cars and exotic cars | under 1.5 lakh, over 6 crore | removed (0.01%) |
-| Electric and LPG cars | 28 ads only | removed |
-| Car models with very few ads | 400+ models with under 30 ads | removed (the app refuses them instead of guessing) |
-| City written with area and province | `"DHA Defence, Lahore Punjab"` | split into city + province |
-| Rare cities, colours, registrations | hundreds of small values | grouped as `Other` |
+| Missing price or model year | about 5,000 ads | removed (cannot be used to train) |
+| Fake mileage | `1 km` on an old car | treat as **unknown** (not deleted) |
+| Very old cars | before 1990, very few ads, collector prices | keep 1990 onwards |
+| Price typos, scrap and exotic cars | under 2 lakh, over 10 crore | removed |
+| CNG / missing fuel, impossible engine sizes | e.g. `3 cc` | removed |
+| Car models with very few ads | 340 models with under 30 ads | removed (the website refuses them instead of guessing) |
+| Locally assembled cars left blank | `assembly` empty for 53,689 ads | blank means `Local` |
+| Many names for one colour | `Super White`, `Taffeta White`, `Solid White` | joined into `White` |
+| Rare cities and registrations | hundreds of small values | grouped as `Other` |
 """)
 code("""
 df, log = clean(raw)
 pd.DataFrame(log, columns=["Step", "Listings left"])
 """)
 code("""
-df[["make", "model", "year", "price", "mileage", "engine_cc", "fuel", "transmission", "assembly", "city", "province"]].describe(include="all").T
+df[["make", "model", "year", "price", "mileage", "engine_cc", "fuel", "transmission", "assembly", "color", "city", "registered_in"]].describe(include="all").T
 """)
 
 md("## Step 3: Exploring the data\nFigures are produced by `qeemat/figures.py` and saved in `reports/figures/` for the report.")
@@ -93,15 +90,12 @@ md("""
 
 md("""
 ## Step 4: Feature engineering
-Three groups of features (`qeemat/features.py`):
-1. **Car facts:** make, model, age (= 2021 − year), mileage, engine cc, fuel, gearbox, local/imported, body, colour, city, province, registration place.
-2. **Equipment:** the 28 tick boxes in each ad (ABS, air bags, sunroof, ...) as 0/1 columns, plus a count.
-3. **Seller's description:** 6 yes/no signals found with keyword rules, e.g. *"non accidental"* → accident free, *"shower"* → paint work, *"urgent"* → urgent sale.
+12 features, all things a buyer can read off the ad (`qeemat/features.py`):
+* **9 categories:** make, model, fuel, gearbox, local/imported, body type, colour, city of the ad, registration place.
+* **3 numbers:** age (= 2023 − model year), mileage (km, may be unknown), engine size (cc).
 """)
 code("""
-from qeemat.features import build_features, target, text_signals, TEXT_SIGNALS
-examples = ["Non accidental, total genuine, first owner", "Accidental car, few pieces shower", "Urgent sale!!", "non-accidental car"]
-text_signals(examples).set_index(pd.Index(examples))
+from qeemat.features import build_features, target, FEATURE_GROUPS
 """)
 code("""
 X_all = build_features(df)
@@ -207,14 +201,11 @@ md("""
 
 md("## Step 11: Ablation: which features matter?\nThe tuned LightGBM is retrained without one group of features at a time (validation set).")
 code("""
-from qeemat.features import ALL_FEATURES, FEATURE_GROUPS, EQUIPMENT_COLS, TEXT_COLS
-sets = {
-    "All features": ALL_FEATURES,
-    "Without seller's description signals": [c for c in ALL_FEATURES if c not in TEXT_COLS],
-    "Without equipment": [c for c in ALL_FEATURES if c not in EQUIPMENT_COLS + ["equipment_count"]],
-    "Car facts only": FEATURE_GROUPS["Car facts"],
-    "Make, model, age and mileage only": ["make", "model", "age", "mileage"],
-}
+from qeemat.features import ALL_FEATURES, FEATURE_GROUPS
+sets = {"All features": ALL_FEATURES}
+for gname, gcols in FEATURE_GROUPS.items():
+    sets[f"Without {gname}"] = [c for c in ALL_FEATURES if c not in gcols]
+sets["Only make, model, age and mileage"] = ["make", "model", "age", "mileage"]
 rows = []
 for name, cols in sets.items():
     b = train_lgb(L_tr[cols], y_tr, L_va[cols], y_va, best_params)
@@ -264,7 +255,7 @@ code("""
 from qeemat.predict import Predictor, lakh
 p = Predictor()
 car = {"make": "Toyota", "model": "Corolla", "year": 2016, "mileage": 90000, "engine_cc": 1300, "fuel": "Petrol",
-       "transmission": "Manual", "assembly": "Local", "city": "Lahore", "description": "non accidental, first owner"}
+       "transmission": "Manual", "assembly": "Local", "city": "Lahore"}
 r = p.estimate(car)
 print(f"Estimate {lakh(r['price'])}  (range {lakh(r['low'])} to {lakh(r['high'])});  average car: {lakh(r['explanation']['base_price'])}")
 pd.DataFrame(r["explanation"]["factors"]).head(8).round(3)
@@ -289,16 +280,31 @@ print("Largest errors (often typos or unusual ads):")
 an.reindex(an["ape"].sort_values(ascending=False).index).head(8)[["make", "model", "year", "city", "price", "predicted", "error %"]].round(0)
 """)
 md("""
-## Step 16: Limitations and responsible AI
-* **2021 asking prices.** The rupee amounts are a 2021 snapshot (prices have risen since), and they are what sellers *asked*, not what buyers paid.
-* **Uneven accuracy.** Errors are larger for cheap old cars and for rare expensive cars (fewer ads, more variation); see Step 15. Smaller cities are grouped as "Other", so local differences there are lost.
-* **The description rules trust the seller.** "Accident free" is a claim, not a fact.
-* **Coverage.** Only 105 models; the app refuses the rest instead of guessing.
-* **Misuse.** A low estimate could be used to pressure sellers. The app shows a range and warns that a very cheap car should be inspected.
-* **Privacy.** No names or phone numbers are used or shown; ad texts only feed the keyword rules.
+## Step 16: Market timeline: how fast does a price model go out of date?
+We repeat the analysis on two other PakWheels snapshots. Comparing **the same model at the same age** shows pure market change. Then the same LightGBM is trained on **2021** ads and tested on **2023** ads, and our final 2023 model is tested on the **2025** ads (only 1300cc cars in Lahore, Karachi and Islamabad, some fields missing).
+""")
+code("""
+from qeemat.timeline import run as run_timeline
+tl = run_timeline(verbose=False)
+display(pd.read_csv(config.REPORTS_DIR / "tables" / "timeline_price_change.csv"))
+display(pd.read_csv(config.REPORTS_DIR / "tables" / "timeline_model_ageing.csv")[["model", "tested on", "MAPE (%)", "Median APE (%)", "Within 20% (%)"]])
+print(f"The 2021 model under-prices 2023 ads by a median of {-tl['median_bias_2021_model_on_2023 (%)']:.1f}%")
+""")
+code("""display(Image(config.FIGURES_DIR / "12_market_timeline.png", width=750)); display(Image(config.FIGURES_DIR / "13_model_ageing.png", width=800))""")
+md("""
+**What this means:** the *patterns* a model learns (older = cheaper, imported = more expensive) stay true, but the *rupee amounts* go out of date fast when prices rise by double digits each year. One average inflation factor only partly fixes it, because different models gained value at different speeds. A real price tool must be retrained on fresh ads regularly. This is why we trained on the newest complete dataset (2023).
+""")
+md("""
+## Step 17: Limitations and responsible AI
+* **Asking prices, and they age.** The data holds what sellers *asked*, not what buyers paid, and the rupee amounts reflect the 2023 market (Step 16 shows how fast they move).
+* **Uneven accuracy.** Errors are larger for old cars, imported cars and rare expensive cars (fewer ads, more variation); see Step 15. Smaller cities are grouped as "Other", so local differences there are lost.
+* **Coverage.** Only 125 models; the website refuses the rest instead of guessing.
+* **Failure cases.** Ads with typos, accident-damaged or modified cars: the model cannot see these problems.
+* **Misuse.** A low estimate could be used to pressure sellers. The website shows a range and warns that a very cheap car should be inspected.
+* **Privacy.** The datasets have no names or phone numbers; nothing a user enters is stored.
 """)
 
-md("## Step 17: Working demo\nThe same `Predictor` powers the CLI (`python -m qeemat.cli ...`) and the web app (`streamlit run app/streamlit_app.py`).")
+md("## Step 18: Working demo\nThe same `Predictor` powers the CLI (`python -m qeemat.cli ...`); the website runs the same exported model in the browser.")
 code("""
 def demo(**car):
     r = p.estimate(car)
@@ -319,8 +325,7 @@ md("""
 ### Viva tips: things you can change live
 * **Step 0:** `RANDOM_STATE` (a different split) or `INTERVAL_COVERAGE` (e.g. 0.9 for a wider, safer range). Then *Run all*.
 * **Step 7:** add more `alpha` values. **Step 9:** edit `LGB_GRID` in `qeemat/train.py`.
-* **Step 11:** remove other feature groups. **Step 17:** price any car.
-* **App → Model lab → Run it live:** retrain LightGBM with any settings in a few seconds.
+* **Step 11:** remove other feature groups. **Step 18:** price any car.
 """)
 
 nb["cells"] = C

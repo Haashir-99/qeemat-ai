@@ -1,0 +1,6 @@
+model,tested on,MAE (PKR),RMSE (PKR),MAPE (%),Median APE (%),R2 (price),R2 (log price),Within 10% (%),Within 20% (%)
+trained on 2021 ads,2021 ads (same year),159009.459,402579.732,7.205,4.766,0.985,0.98,77.605,94.545
+trained on 2021 ads,2023 ads (2 years later),1620669.672,4077677.176,34.446,35.733,0.251,0.589,5.001,12.993
+trained on 2021 ads + one inflation factor,2023 ads (2 years later),809484.187,3521357.619,15.806,11.359,0.441,0.886,44.364,75.745
+trained on 2023 ads (final model),2023 ads (same year),300596.049,1120998.937,8.307,5.429,0.943,0.975,72.264,91.47
+trained on 2023 ads (final model),2025 ads (2 years later)*,390193.685,505518.935,15.503,14.298,0.832,0.826,32.619,71.767

@@ -12,8 +12,8 @@ import pandas as pd
 from sklearn.model_selection import KFold
 
 from . import config
-from .data import load_clean, load_raw, clean
-from .features import build_features, target, FEATURE_GROUPS, ALL_FEATURES, CATEGORICAL, EQUIPMENT_COLS, TEXT_COLS
+from .data import load_clean, tidy_2023, clean
+from .features import build_features, target, FEATURE_GROUPS, ALL_FEATURES, CATEGORICAL
 from .models import (split, price_metrics, GroupMedianBaseline, make_linear, make_random_forest,
                      to_lgb, train_lgb, conformal_margin, coverage, DEFAULT_LGB)
 
@@ -53,7 +53,7 @@ def run(rebuild_data=False, verbose=True):
 
     # ---------------------------------------------------------------- data
     if rebuild_data or not config.CLEAN_PARQUET.exists():
-        df, log = clean(load_raw())
+        df, log = clean(tidy_2023())
         df.to_parquet(config.CLEAN_PARQUET, index=False)
     else:
         df = load_clean()
@@ -114,13 +114,10 @@ def run(rebuild_data=False, verbose=True):
 
     # ---------------------------------------------------------------- ablation: which feature groups matter?
     ablation = []
-    groups = {
-        "All features": ALL_FEATURES,
-        "Without seller's description signals": [c for c in ALL_FEATURES if c not in TEXT_COLS],
-        "Without equipment": [c for c in ALL_FEATURES if c not in EQUIPMENT_COLS + ["equipment_count"]],
-        "Car facts only": FEATURE_GROUPS["Car facts"],
-        "Make, model, age and mileage only": ["make", "model", "age", "mileage"],
-    }
+    groups = {"All features": ALL_FEATURES}
+    for gname, gcols in FEATURE_GROUPS.items():
+        groups[f"Without {gname[0].lower() + gname[1:]}"] = [c for c in ALL_FEATURES if c not in gcols]
+    groups["Only make, model, age and mileage"] = ["make", "model", "age", "mileage"]
     for name, cols in groups.items():
         b = train_lgb(L_tr[cols], y_tr, L_va[cols], y_va, best_params)
         ablation.append({"Feature set": name, "features": len(cols),
@@ -236,14 +233,11 @@ def _catalog(df):
             "body": g["body"].mode().iat[0],
             "median_price": float(g["price"].median()),
             "km_per_year": float(np.nanmedian(g["mileage"] / np.maximum(config.DATA_YEAR - g["year"], 1))),
-            "equipment": [e for e, share in
-                          pd.Series([f for fs in g["features"] for f in fs]).value_counts().div(len(g)).items()
-                          if share >= 0.5],
         }
     return {
         "models": cat,
         "cities": sorted(df["city"].unique().tolist()),
-        "province_of_city": df.groupby("city")["province"].agg(lambda s: s.mode().iat[0]).to_dict(),
+        "registration_of_city": df.groupby("city")["registered_in"].agg(lambda s: s.mode().iat[0]).to_dict(),
         "registered_in": sorted(df["registered_in"].unique().tolist()),
         "colors": df["color"].value_counts().index.tolist(),
     }
@@ -251,3 +245,5 @@ def _catalog(df):
 
 if __name__ == "__main__":
     run(rebuild_data=True)
+    from .timeline import run as run_timeline
+    run_timeline()

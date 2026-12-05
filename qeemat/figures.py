@@ -105,18 +105,10 @@ def make_all():
     axes[0].set_ylabel("Median absolute % error")
     _save(fig, "07_error_by_segment")
 
-    # 8. feature importance (grouped)
-    imp = pd.read_csv(tables / "feature_importance.csv", index_col=0).iloc[:, 0]
-    grouped = imp.copy()
-    eq = grouped[grouped.index.str.startswith("has_") | (grouped.index == "equipment_count")].sum()
-    tx = grouped[grouped.index.str.startswith("says_")].sum()
-    grouped = grouped[~(grouped.index.str.startswith("has_") | grouped.index.str.startswith("says_")
-                        | (grouped.index == "equipment_count"))]
-    grouped["equipment (29 columns)"] = eq
-    grouped["description signals (6)"] = tx
-    grouped = grouped.sort_values()
-    fig, ax = plt.subplots(figsize=(7, 4.5))
-    ax.barh(grouped.index, grouped.values, color=ACCENT)
+    # 8. feature importance
+    imp = pd.read_csv(tables / "feature_importance.csv", index_col=0).iloc[:, 0].sort_values()
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.barh(imp.index, imp.values, color=ACCENT)
     ax.set_xlabel("Mean |SHAP value| (log-price units)")
     ax.set_title("What drives the predicted price")
     _save(fig, "08_feature_importance")
@@ -154,6 +146,31 @@ def make_all():
     ax.set_title("Model's depreciation curve: Toyota Corolla 1300cc manual, Lahore")
     ax.legend(frameon=False)
     _save(fig, "11_depreciation_curve")
+
+    # 12-13. market timeline and model ageing (three snapshots)
+    if (tables / "timeline_five_year_old.csv").exists():
+        t = pd.read_csv(tables / "timeline_five_year_old.csv")
+        fig, ax = plt.subplots(figsize=(8, 4))
+        piv = t.pivot(index="model", columns="snapshot", values="median price (PKR)") / 1e5
+        piv = piv.dropna(subset=[2021, 2023]).sort_values(2023)
+        y = np.arange(len(piv))
+        for i, (snap, colour) in enumerate([(2021, MUTED), (2023, ACCENT), (2025, ACCENT2)]):
+            if snap in piv:
+                ax.barh(y + (i - 1) * 0.27, piv[snap], height=0.26, color=colour, label=str(snap))
+        ax.set_yticks(y, piv.index); ax.set_xlabel("Median asking price of a 4-6 year old car (lakh)")
+        ax.set_title("Same car, same age: the market in 2021, 2023 and 2025"); ax.legend(frameon=False)
+        _save(fig, "12_market_timeline")
+        a = pd.read_csv(tables / "timeline_model_ageing.csv")
+        fig, ax = plt.subplots(figsize=(9, 4.6))
+        labels = (a["model"].str.replace(" (final model)", "", regex=False).str.replace("trained on", "Trained on")
+                  + chr(10) + "tested on " + a["tested on"])
+        colours = [ACCENT, BAD, ACCENT2, ACCENT, BAD]
+        ax.barh(labels[::-1], a["Median APE (%)"][::-1], color=colours[::-1])
+        for i, v in enumerate(a["Median APE (%)"][::-1]):
+            ax.text(v, i, f" {v:.1f}%", va="center", fontsize=10, fontweight="bold")
+        ax.set_xlabel("Median % error"); ax.set_title("A price model goes out of date as prices rise")
+        ax.tick_params(axis="y", labelsize=9.5); ax.set_xlim(0, a["Median APE (%)"].max() * 1.15)
+        _save(fig, "13_model_ageing")
     return sorted(p.name for p in config.FIGURES_DIR.glob("*.png"))
 
 

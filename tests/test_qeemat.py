@@ -4,8 +4,8 @@ import pandas as pd
 import pytest
 
 from qeemat import config
-from qeemat.data import _number, _split_location
-from qeemat.features import text_signals, build_features, ALL_FEATURES
+from qeemat.data import _number, base_color, _lakh_price, match_models
+from qeemat.features import build_features, ALL_FEATURES
 from qeemat.models import conformal_margin, coverage, GroupMedianBaseline
 from qeemat.predict import Predictor, InputError, lakh
 
@@ -21,30 +21,29 @@ def test_number_parsing():
     assert np.isnan(_number(pd.Series(["N/A"]))[0])
 
 
-def test_location_split():
-    city, prov = _split_location(pd.Series([" DHA Defence, Lahore Punjab", " Islamabad Islamabad", "Quetta Balochistan"]))
-    assert city.tolist() == ["Lahore", "Islamabad", "Quetta"]
-    assert prov.tolist() == ["Punjab", "Islamabad", "Balochistan"]
+def test_colour_names_are_joined():
+    out = base_color(pd.Series(["Super White", "Taffeta White", "Gray", "Silver Metallic", "Pearl", None]))
+    assert out.tolist() == ["White", "White", "Grey", "Silver", "Other", "Unknown"]
 
 
-@pytest.mark.parametrize("text, free, accidented", [
-    ("Non accidental car", 1, 0), ("non-accidental", 1, 0), ("totally nonaccidental", 1, 0),
-    ("accidental car", 0, 1), ("Accidented. urgent sale", 0, 1), ("no accident at all", 1, 0),
-])
-def test_accident_rules(text, free, accidented):
-    s = text_signals([text]).iloc[0]
-    assert (s["says_accident_free"], s["says_accidented"]) == (free, accidented)
+def test_lakh_prices():
+    assert _lakh_price("PKR 28.25lacs") == 2_825_000 and _lakh_price("PKR 1.2crore") == 12_000_000
+    assert np.isnan(_lakh_price("Call for price"))
+
+
+def test_2025_model_names_are_matched():
+    df = pd.DataFrame({"make": ["Honda", "Toyota", "Toyota"], "model": ["City 5th (GM2) Generation", "Corolla", "Prado X"]})
+    out = match_models(df, {"Honda": ["City", "Civic"], "Toyota": ["Corolla", "Land Cruiser"]})
+    assert out.iloc[0] == "City" and out.iloc[1] == "Corolla" and pd.isna(out.iloc[2])
 
 
 def test_feature_columns_fixed():
     df = pd.DataFrame([{"make": "Toyota", "model": "Corolla", "year": 2016, "mileage": np.nan, "engine_cc": 1300,
                         "fuel": "Petrol", "transmission": "Manual", "assembly": "Local", "body": "Sedan",
-                        "color": "White", "city": "Lahore", "province": "Punjab", "registered_in": "Lahore",
-                        "features": ["ABS", "Air Bags"], "description": "first owner"}])
+                        "color": "White", "city": "Lahore", "registered_in": "Lahore"}])
     X = build_features(df)
     assert list(X.columns) == ALL_FEATURES
-    assert X["has_abs"].iat[0] == 1 and X["equipment_count"].iat[0] == 2 and X["says_first_owner"].iat[0] == 1
-    assert X["age"].iat[0] == config.DATA_YEAR - 2016
+    assert X["age"].iat[0] == config.DATA_YEAR - 2016 and np.isnan(X["mileage"].iat[0])
 
 
 # ---------------------------------------------------------------- model helpers
@@ -109,7 +108,7 @@ def test_bad_inputs_are_rejected(bad, message):
 
 @models_ready
 def test_unusual_inputs_give_warnings_not_crashes():
-    r = Predictor().estimate({**CAR, "mileage": 900_000, "engine_cc": 2000, "city": "Chitral", "mileage": None})
+    r = Predictor().estimate({**CAR, "engine_cc": 2000, "city": "Chitral", "mileage": None})
     assert r["price"] > 0 and len(r["warnings"]) >= 1
 
 
