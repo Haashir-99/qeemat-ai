@@ -7,7 +7,7 @@
 | Member | SAP ID |
 |---|---|
 | Arifa Hassan | 70145488 |
-| Fakhra Hassan | 70145629 |
+| Aamna Zainab | 70146279 |
 | Haashir Azhar | 70145442 |
 
 ## Quick start (Windows)
@@ -128,8 +128,9 @@ SHAP values are bit-identical; prices differ by at most about 2e-16 relative (th
 Google Chrome) opens every page at desktop and 390 px phone width, fails on console errors or horizontal scrolling,
 and saves screenshots to `web/tests/.cache/shots/`.
 
-**Deploy to Vercel.** Import the repository, set **Root Directory** to `web` (framework: Vite; `web/vercel.json`
-sets the build, the SPA rewrite and long-term caching for the hashed model and data files). No environment variables.
+**Deploy to Vercel.** In Vercel choose *Add New → Project*, import this repository and press *Deploy*. Nothing needs
+changing: the root `vercel.json` installs and builds `web/` and serves `web/dist`, with the page rewrite and long-term
+caching for the model and data files. No environment variables. (`.vercelignore` keeps the Python side out of the upload.)
 
 ## Limitations
 

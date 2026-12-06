@@ -150,7 +150,7 @@ function Footer() {
             {main ? <a className="link" href={`https://www.kaggle.com/datasets/${main.kaggle}`} target="_blank" rel="noreferrer">{main.title}</a> : "PakWheels listings"}
             {" "}on Kaggle, scraped from pakwheels.com.
           </p>
-          <p className="mt-3 text-ink-3">Team: Arifa Hassan, Fakhra Hassan, Haashir Azhar.</p>
+          <p className="mt-3 text-ink-3">Team: Arifa Hassan, Aamna Zainab, Haashir Azhar.</p>
         </div>
       </Container>
     </footer>

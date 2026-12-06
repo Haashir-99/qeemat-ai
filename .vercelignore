@@ -1,0 +1,11 @@
+models
+reports
+notebooks
+qeemat
+tests
+data
+conftest.py
+requirements.txt
+web/node_modules
+web/dist
+web/tests

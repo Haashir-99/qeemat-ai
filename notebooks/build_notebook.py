@@ -11,11 +11,13 @@ md("""
 # Qeemat AI: Used-Car Price Estimation for Pakistan
 **AI Semester Project · Category A: Machine Learning** · Instructors: Asif Ahsan | M. Ahsan Shakeel
 
-**Group members:** Arifa Hassan (70145488) · Fakhra Hassan (70145629) · Haashir Azhar (70145442)
+**Group members:** Arifa Hassan (70145488) · Aamna Zainab (70146279) · Haashir Azhar (70145442)
 
 **Data:** three PakWheels snapshots from Kaggle. **2023** (*Pakistan Used Car Prices 2023*, `talhabarkaatahmad/pakistan-used-car-prices-2023`, 77,878 ads) trains and tests the model. **2021** (`asimzahid/pakistans-largest-pakwheels-automobiles-listings`, 55,675 ads) and **2025** (`asarli/pakwheels-cars-data-mldl-ready-python-scraped`, 5,772 ads) are used for the market timeline and to measure how fast a price model goes out of date.
 
-This notebook runs the whole project step by step. The same code lives in the `qeemat/` package, which the app and the tests use.
+This notebook runs the whole project step by step. The same code lives in the `qeemat/` package, which the website and the tests use.
+
+**How to run:** `pip install -r requirements.txt`, then *Run All* (about 10 minutes). The datasets download from Kaggle automatically the first time (no login needed). All outputs are already saved in this notebook, so it can also just be read.
 """)
 md("""
 ## Problem definition
@@ -31,7 +33,9 @@ md("## Step 0: Settings\nChange a value and run all cells again to see its effec
 code("""
 import sys, json, time
 from pathlib import Path
-sys.path.insert(0, str(Path.cwd().parent))   # so that `import qeemat` works from the notebooks folder
+for folder in (Path.cwd(), Path.cwd().parent):   # find the qeemat package next to this notebook or one level up
+    if (folder / "qeemat").is_dir():
+        sys.path.insert(0, str(folder))
 
 import numpy as np
 import pandas as pd

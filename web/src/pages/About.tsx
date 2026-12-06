@@ -6,7 +6,7 @@ import { Link } from "../lib/router";
 
 const TEAM = [
   { name: "Arifa Hassan", id: "70145488" },
-  { name: "Fakhra Hassan", id: "70145629" },
+  { name: "Aamna Zainab", id: "70146279" },
   { name: "Haashir Azhar", id: "70145442" },
 ];
 const INSTRUCTORS = ["Asif Ahsan", "M. Ahsan Shakeel"];
