@@ -1,0 +1,3 @@
+models/*.txt binary
+*.parquet binary
+web/public/** binary
