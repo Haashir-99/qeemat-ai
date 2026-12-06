@@ -2,6 +2,8 @@
 
 > What is this used car really worth? A machine learning model trained on 69,318 real PakWheels ads (2023) gives a fair price, an honest price range, an explanation, and a deal rating.
 
+**Live website: https://qeemat-ai.vercel.app/**
+
 **AI Semester Project · Category A: Machine Learning** · The University of Lahore · Instructors: Asif Ahsan, M. Ahsan Shakeel
 
 | Member | SAP ID |
@@ -33,7 +35,7 @@ The dataset is downloaded automatically from Kaggle the first time it is needed 
 | `python -m qeemat.train` | full experiment: cleaning, 5 models, tuning, price range, cross-validation, error analysis |
 | `python -m qeemat.figures` | regenerate the report figures in `reports/figures/` |
 | `python -m pytest -q` | run the automated tests |
-| `jupyter notebook notebooks/qeemat_analysis.ipynb` | the full analysis, step by step |
+| `jupyter notebook notebooks/Qeemat_AI_Analysis.ipynb` | the full analysis, step by step |
 
 ## Data
 
@@ -80,7 +82,7 @@ All tables are in `reports/tables/`, all figures in `reports/figures/`, the raw 
 ```
 qeemat/           the package: config, data cleaning, features, models, training, prediction, figures, CLI
 web/              the website (estimator, deal checker, market insights, model lab, responsible AI); see below
-notebooks/        qeemat_analysis.ipynb (full analysis) + build_notebook.py (generates it)
+notebooks/        Qeemat_AI_Analysis.ipynb (full analysis) + build_notebook.py (generates it)
 models/           trained LightGBM models + meta.json (categories, calibration margin, drop-down catalog)
 reports/          metrics.json, tables/, figures/, test-set predictions
 tests/            pytest tests: cleaning rules, keyword rules, calibration, predictions, bad inputs

@@ -334,6 +334,6 @@ md("""
 
 nb["cells"] = C
 nb["metadata"]["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
-out = Path(__file__).with_name("qeemat_analysis.ipynb")
+out = Path(__file__).with_name("Qeemat_AI_Analysis.ipynb")
 nbf.write(nb, out)
 print("wrote", out)
