@@ -18,15 +18,16 @@ python -m venv .venv
 pip install -r requirements.txt
 
 python -m qeemat.train            # downloads the data (first run), cleans it, trains and evaluates every model (~13 min)
-streamlit run app/streamlit_app.py
+
+cd web && npm install && npm run dev   # the website: http://localhost:5173 (needs Node.js 20+)
 ```
 
-The trained models are already in `models/` and the results in `reports/`, so the app works straight after `pip install`.
+The trained models are already in `models/` and the results in `reports/`, and the website already contains its exported copy of them, so the site works straight after `npm install` (no Python needed to run it).
 The dataset is downloaded automatically from Kaggle the first time it is needed (public, no login).
 
 | Command | What it does |
 |---|---|
-| `streamlit run app/streamlit_app.py` | the web app (http://localhost:8501) |
+| `cd web && npm run dev` | the website (http://localhost:5173); see [Website](#website-web) |
 | `python -m qeemat.cli --make Toyota --model Corolla --year 2016 --mileage 90000 --cc 1300 --city Lahore` | price one car from the terminal |
 | `python -m qeemat.cli --make Honda --model Civic --year 2018 --cc 1800 --asking 3500000` | ... and rate an asking price |
 | `python -m qeemat.train` | full experiment: cleaning, 5 models, tuning, price range, cross-validation, error analysis |
@@ -72,12 +73,57 @@ All tables are in `reports/tables/`, all figures in `reports/figures/`, the raw 
 
 ```
 qeemat/           the package: config, data cleaning, features, models, training, prediction, figures, CLI
-app/              Streamlit web app (estimator, deal checker, market insights, model lab, responsible AI)
+web/              the website (estimator, deal checker, market insights, model lab, responsible AI); see below
 notebooks/        qeemat_analysis.ipynb (full analysis) + build_notebook.py (generates it)
 models/           trained LightGBM models + meta.json (categories, calibration margin, drop-down catalog)
 reports/          metrics.json, tables/, figures/, test-set predictions
 tests/            pytest tests: cleaning rules, keyword rules, calibration, predictions, bad inputs
 ```
+
+## Website (`web/`)
+
+The demo is a static website (React + TypeScript + Vite + Tailwind CSS). The trained LightGBM models run **inside the
+browser**, so every estimate is instant and there is no server: it deploys to Vercel (or any static host) as plain files.
+
+```bash
+cd web
+npm install
+npm run dev          # development server: http://localhost:5173
+npm start            # production build + preview: http://localhost:4173
+```
+
+| Page | What it does |
+|---|---|
+| `/` | live quick estimate, headline results, the market-timeline story |
+| `/estimate` | price estimate with the fair range, a SHAP waterfall that adds up to the estimate, value by model year, and similar real ads; shareable URL |
+| `/deal` | rate an asking price (great deal / fair / overpriced), offer guidance, and how sellers price that model in the held-out test set |
+| `/market` | explore a model (price by year, price vs mileage, by city), budget finder, market overview |
+| `/lab` | model comparison, predicted vs real, errors by segment, range calibration, ablation, tuning, cross-validation, the 2021 / 2023 / 2025 market drift and model-ageing study, every result table |
+| `/responsible`, `/about` | limitations with measured numbers; team, instructors, datasets, method |
+
+**How it works.** `web/scripts/export.py` reads the project's artifacts (`models/`, `reports/`, the cleaned listings)
+through `qeemat.predict.Predictor` and writes them as static files: the three LightGBM models as compact gzipped
+typed arrays (`web/public/model/`), the reports, test-set predictions, market aggregates and per-model ads as JSON
+(`web/public/data/`), and the feature list, categories and drop-down catalogue (`web/src/generated/site.json`).
+Nothing is hard-coded: the form, features and numbers all come from these files. A TypeScript engine
+(`web/src/engine/`) evaluates the trees exactly like LightGBM (categorical bitsets, missing values) and computes
+`pred_contrib` with the same TreeSHAP algorithm, in a Web Worker.
+
+**After retraining** run `npm run export` in `web/` (it uses `../.venv`) and commit the regenerated files.
+
+**Parity test.** `npm test` prices about 4,000 cars (random cars across the whole catalogue with omitted, unknown and
+extreme values, hand-written edge cases, and real test-set cars) with the Python `Predictor`
+(`web/scripts/parity_cases.py`) and with the website's engine (`web/tests/parity.test.ts`), and requires the same
+accept/refuse decision, the same error and warning messages, the same model input vector, identical tree scores and
+SHAP values, and prices, ranges, explanations and depreciation curves within 1e-9 relative. Measured: tree scores and
+SHAP values are bit-identical; prices differ by at most about 2e-16 relative (the last bit of `exp`). Takes about 12 minutes.
+
+**Browser check.** With the dev server running: `python web/scripts/check_site.py` (needs `pip install playwright` and
+Google Chrome) opens every page at desktop and 390 px phone width, fails on console errors or horizontal scrolling,
+and saves screenshots to `web/tests/.cache/shots/`.
+
+**Deploy to Vercel.** Import the repository, set **Root Directory** to `web` (framework: Vite; `web/vercel.json`
+sets the build, the SPA rewrite and long-term caching for the hashed model and data files). No environment variables.
 
 ## Limitations
 
@@ -85,7 +131,7 @@ tests/            pytest tests: cleaning rules, keyword rules, calibration, pred
 
 ## Libraries and references
 
-pandas, NumPy, scikit-learn, LightGBM, Streamlit, Plotly, Matplotlib, PyArrow, joblib, kagglehub, pytest.
+pandas, NumPy, scikit-learn, LightGBM, Matplotlib, PyArrow, joblib, kagglehub, pytest. Website: React, TypeScript, Vite, Tailwind CSS, Motion, d3-scale, Vitest.
 * Ke et al. (2017), *LightGBM: A Highly Efficient Gradient Boosting Decision Tree*, NeurIPS.
 * Romano, Patterson & Candès (2019), *Conformalized Quantile Regression*, NeurIPS.
 * Lundberg & Lee (2017), *A Unified Approach to Interpreting Model Predictions* (SHAP), NeurIPS.

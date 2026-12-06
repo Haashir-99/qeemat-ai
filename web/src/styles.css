@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Segoe UI", serif;
+
+  /* surfaces & ink */
+  --color-paper: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-sunk: #f0eee8;
+  --color-line: #e5e2da;
+  --color-line-strong: #d3cfc4;
+  --color-ink: #111714;
+  --color-ink-2: #48524d;
+  --color-ink-3: #7f8782;
+
+  /* brand */
+  --color-brand: #0b5d3b;
+  --color-brand-deep: #063a25;
+  --color-brand-soft: #e2efe7;
+  --color-brand-tint: #f0f7f2;
+  --color-gold: #e8b04b;
+
+  /* chart series (validated: scripts/validate_palette.js) */
+  --color-s1: #0e8a63;
+  --color-s2: #d9622b;
+  --color-s3: #5b63d3;
+  --color-grid: #ebe8e0;
+  --color-axis: #c9c4b8;
+
+  /* status (deals) */
+  --color-good: #0ca30c;
+  --color-good-ink: #0a6b14;
+  --color-good-soft: #e5f5e3;
+  --color-bad: #d03b3b;
+  --color-bad-ink: #9f2424;
+  --color-bad-soft: #fbe9e6;
+  --color-warn-soft: #fdf3dc;
+  --color-warn-ink: #7a5200;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 1px rgb(17 23 20 / 0.03), 0 2px 6px rgb(17 23 20 / 0.04), 0 12px 32px -12px rgb(17 23 20 / 0.10);
+  --shadow-pop: 0 2px 4px rgb(17 23 20 / 0.06), 0 24px 60px -16px rgb(17 23 20 / 0.28);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-brand) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* A grid without explicit columns gets one shrinkable column, so wide content (charts, scrollers) can never
+     stretch it past its container. Any grid-cols-* utility still wins (utilities come after base). */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  button, [role="button"] {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] { -moz-appearance: textfield; }
+}
+
+@layer components {
+  .card {
+    min-width: 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgb(17 23 20 / 0.06);
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .hairline { border-color: var(--color-line); }
+  .link {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-brand) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover { text-decoration-color: var(--color-brand); }
+  .prose-q p { color: var(--color-ink-2); line-height: 1.65; }
+  .prose-q p + p { margin-top: 0.85rem; }
+  .prose-q strong { color: var(--color-ink); font-weight: 600; }
+  .scroll-x {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scroll-x::-webkit-scrollbar { display: none; }
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");
+  }
+}
+
+/* range input, styled once */
+.q-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  touch-action: pan-y;
+}
+.q-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-line) var(--fill, 0%));
+}
+.q-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-line) var(--fill, 0%));
+}
+.q-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 0 0 1px rgb(17 23 20 / 0.14), 0 2px 6px rgb(17 23 20 / 0.18);
+  transition: transform 0.15s var(--ease-out-quint), box-shadow 0.15s;
+}
+.q-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 0 0 1px rgb(17 23 20 / 0.14), 0 2px 6px rgb(17 23 20 / 0.18);
+}
+.q-range:active::-webkit-slider-thumb { transform: scale(1.12); box-shadow: 0 0 0 6px rgb(11 93 59 / 0.14), 0 2px 6px rgb(17 23 20 / 0.18); }
+.q-range:focus-visible { outline: none; }
+.q-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--color-paper), 0 0 0 5px var(--color-brand); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
