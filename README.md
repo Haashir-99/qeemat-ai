@@ -1,6 +1,6 @@
 # Qeemat AI: Used-Car Price Estimation for Pakistan
 
-> What is this used car really worth? A machine learning model trained on 48,410 real PakWheels listings gives a fair price, an honest price range, an explanation, and a deal rating.
+> What is this used car really worth? A machine learning model trained on 69,318 real PakWheels ads (2023) gives a fair price, an honest price range, an explanation, and a deal rating.
 
 **AI Semester Project · Category A: Machine Learning** · The University of Lahore · Instructors: Asif Ahsan, M. Ahsan Shakeel
 
@@ -35,37 +35,43 @@ The dataset is downloaded automatically from Kaggle the first time it is needed 
 | `python -m pytest -q` | run the automated tests |
 | `jupyter notebook notebooks/qeemat_analysis.ipynb` | the full analysis, step by step |
 
-## Dataset
+## Data
 
-**Pakistan's Largest PakWheels Automobiles Listings**, Asim Zahid, Kaggle:
-https://www.kaggle.com/datasets/asimzahid/pakistans-largest-pakwheels-automobiles-listings
-55,675 used-car ads scraped from pakwheels.com in 2021 (make, model, year, price, mileage, engine, fuel, gearbox, city, registration, assembly, equipment list, seller's description).
+Three public PakWheels snapshots from Kaggle (downloaded automatically, no login):
 
-After cleaning (duplicates, typos, fake "1 km" mileage, out-of-scope cars): **48,410 listings, 105 car models, model years 1990-2021.**
+| Snapshot | Dataset | Ads | Used for |
+|---|---|---|---|
+| 2023 | [Pakistan Used Car Prices 2023](https://www.kaggle.com/datasets/talhabarkaatahmad/pakistan-used-car-prices-2023), Talha Barkaat Ahmad | 77,878 | training and testing the model |
+| 2021 | [Pakistan's Largest PakWheels Automobiles Listings](https://www.kaggle.com/datasets/asimzahid/pakistans-largest-pakwheels-automobiles-listings), Asim Zahid | 55,675 | market timeline, model ageing |
+| 2025 | [PakWheels Cars Data (ML/DL ready)](https://www.kaggle.com/datasets/asarli/pakwheels-cars-data-mldl-ready-python-scraped), Asarli | 5,772 | market timeline (1300cc, Lahore/Karachi/Islamabad) |
+
+After cleaning the 2023 snapshot (duplicates, missing prices/years, fake "1 km" mileage, colour spellings, out-of-scope cars): **69,318 ads, 125 car models, model years 1990-2022.**
 
 ## Method
 
-1. **Cleaning** (`qeemat/data.py`): every rule and the number of rows it removed is logged (see `reports/figures/01_cleaning_funnel.png`).
-2. **Features** (`qeemat/features.py`): car facts, 28 equipment flags, and 6 signals from the seller's description found with keyword rules ("non accidental", "shower", "first owner", ...).
+1. **Cleaning** (`qeemat/data.py`): every rule and the number of rows it removed is logged (`reports/figures/01_cleaning_funnel.png`).
+2. **Features** (`qeemat/features.py`): 12 facts a buyer can read off an ad: make, model, age, mileage, engine cc, fuel, gearbox, assembly, body, colour, city, registration.
 3. **Split:** 70% train / 15% validation / 15% test, stratified by price. Test used once.
 4. **Models** (`qeemat/models.py`), all predicting log(price): two baselines, Ridge regression, random forest, LightGBM (12 settings tried on validation, early stopping).
 5. **Price range:** quantile LightGBM (10th/90th percentile) + **conformal calibration** on the validation set, so the 80% range really covers about 80% of new cars.
-6. **Explanations:** SHAP values from LightGBM, shown as a waterfall in the app.
+6. **Explanations:** SHAP values from LightGBM, shown as a waterfall on the website.
 7. **Checks:** 5-fold cross-validation, ablation of feature groups, error analysis by price, age, city, make and assembly.
+8. **Market timeline** (`qeemat/timeline.py`): price change between 2021, 2023 and 2025, and how a model trained on one year performs on a later year.
 
-## Results (test set, 7,262 listings never used for training or tuning)
+## Results (test set, 10,398 ads never used for training or tuning)
 
 | Model | MAE (PKR) | MAPE | Median % error | Within 20% | R² (log price) |
 |---|---|---|---|---|---|
-| Baseline: overall median | 1,392,028 | 73.05% | 46.88% | 19.0% | -0.000 |
-| Baseline: median of same model + year | 220,668 | 9.81% | 6.25% | 89.1% | 0.963 |
-| Linear regression (Ridge) | 261,771 | 9.77% | 6.71% | 89.0% | 0.967 |
-| Random forest | 173,114 | 7.75% | 4.96% | 92.8% | 0.977 |
-| LightGBM (gradient boosting) | 158,448 | 7.09% | 4.77% | 94.3% | 0.982 |
+| Baseline: overall median | 2,211,733 | 82.20% | 47.57% | 20.6% | -0.001 |
+| Baseline: median of same model + year | 403,649 | 11.45% | 7.72% | 84.5% | 0.951 |
+| Linear regression (Ridge) | 498,152 | 12.14% | 8.62% | 82.1% | 0.953 |
+| Random forest | 315,731 | 8.70% | 5.66% | 90.1% | 0.972 |
+| LightGBM (gradient boosting) | 300,596 | 8.31% | 5.43% | 91.5% | 0.975 |
 
-* Final model: LightGBM, 2318 trees, num_leaves=31, learning_rate=0.03, min_child_samples=10.
-* 5-fold cross-validation: MAPE 7.13% ± 0.09, R² (log) 0.9813 ± 0.0007.
-* Price range: raw quantile models covered 73.2% of test prices; after conformal calibration **79.4%** (target 80%). Median range width: 18.2% of the price.
+* Final model: LightGBM, 599 trees, num_leaves=127, learning_rate=0.03, min_child_samples=10.
+* 5-fold cross-validation: MAPE 8.43% ± 0.12, R² (log) 0.9761 ± 0.0011.
+* Price range: raw quantile models covered 71.0% of test prices; after conformal calibration **79.7%** (target 80%). Median range width: 22.0% of the price.
+* Market timeline: the same model at the same age was listed a median **52% higher in 2023 than in 2021**, and 21% higher again in 2025 (1300cc cars). A LightGBM trained on 2021 ads goes from 4.8% median error on 2021 ads to 35.7% on 2023 ads.
 
 All tables are in `reports/tables/`, all figures in `reports/figures/`, the raw numbers in `reports/metrics.json`.
 
@@ -127,7 +133,7 @@ sets the build, the SPA rewrite and long-term caching for the hashed model and d
 
 ## Limitations
 
-2021 asking prices (not today's prices, not final selling prices); 105 models only (others are refused); weaker on very old and very rare cars; description signals are the seller's claims. See the *Responsible AI* page in the app and the report.
+2023 asking prices (not final selling prices, and they go out of date as the market moves); 125 models only (others are refused); weaker on old, imported and rare cars. See the *Responsible AI* page in the app and the report.
 
 ## Libraries and references
 
@@ -138,4 +144,4 @@ pandas, NumPy, scikit-learn, LightGBM, Matplotlib, PyArrow, joblib, kagglehub, p
 
 ## AI assistance disclosure
 
-As allowed by the project guidelines, an AI coding assistant (Claude) was used to help write and debug parts of the code. Every part of the code has been reviewed, run and understood by the group, and we can explain and modify any line. The report was written by the group without AI writing tools.
+As allowed by the project guidelines, an AI coding assistant (Claude) was used to help write and debug parts of the code. Every part of the code has been reviewed, run and understood by the group, and we can explain and modify any line.
