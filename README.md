@@ -144,4 +144,5 @@ pandas, NumPy, scikit-learn, LightGBM, Matplotlib, PyArrow, joblib, kagglehub, p
 
 ## AI assistance disclosure
 
-As allowed by the project guidelines, an AI coding assistant (Claude) was used to help write and debug parts of the code. Every part of the code has been reviewed, run and understood by the group, and we can explain and modify any line.
+We used an AI assistant (Claude) to help write and debug the code in this repository. Every part of the code has been run, reviewed and understood by the group, and we can explain and change any line.
+In the report, AI help was used for the methodology (Sections 3.3 to 3.6), the results (Sections 4.1, 4.2 and 4.6), the discussion and the conclusion; all numbers and figures come from our own runs of this code.
